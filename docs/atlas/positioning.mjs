@@ -159,3 +159,100 @@ export function positionParams(request){
  p.set('rol',request.rol);p.set('lectura',request.lectura);p.set('enfoque',request.enfoque);if(request.instruccion)p.set('instruccion',request.instruccion);
  for(const w of request.pesos)p.append('peso',w.tag+':'+w.value);return p;
 }
+
+// Optional API. The existing map, URL and token contracts remain v1.3.
+export const WALK_VERSION='perspective-beyond/walk-v1';
+const present=x=>typeof x==='string' && x.trim().length>0;
+function check(ok,message){if(!ok)throw new Error(message);}
+function httpsSource(raw){
+ const url=new URL(raw);
+ check(url.protocol==='https:'&&!url.username&&!url.password,'Invalid public source');
+ return url;
+}
+
+// Caller supplies trusted, immutable publication manifests, never visitor parameters.
+export function publicAtlas(graph,home,targets=[],bridges=[]){
+ const entries=new Map();
+ for(const entry of [home,...targets]){
+  check(entry.visibility==='public' && present(entry.id) && present(entry.revision) &&
+   !entries.has(entry.id),'Invalid publication');
+  const ids=entry===home?graph.nodes.map(n=>n.id):entry.ids;
+  check(Array.isArray(ids)&&ids.every(present)&&new Set(ids).size===ids.length,'Invalid node IDs');
+  const viewer=entry===home?null:httpsSource(entry.viewer);
+  check(!viewer||(!viewer.search&&!viewer.hash),'Unexpected viewer parameters');
+  entries.set(entry.id,{revision:entry.revision,ids:new Set(ids),viewer});
+ }
+ const {id:space,revision}=home;
+ const local=entries.get(space).ids,edges=new Set(),links=new Map();
+ check(present(graph.edition)&&graph.edition===home.edition,'Wrong graph edition');
+ for(const [id,from,to] of [...graph.edges,...(graph.navigation??[])]){
+  check(present(id)&&!edges.has(id)&&local.has(from)&&local.has(to),'Invalid graph edge');
+  edges.add(id);
+ }
+ for(const b of bridges){
+  if(b.status!=='approved'||b.from!==space)continue;
+  const dest=entries.get(b.to);
+  check(dest?.viewer && b.sourceRevision===revision && dest.revision===b.targetRevision &&
+    local.has(b.source)&&dest.ids.has(b.target)&&[b.kind,b.condition,b.evidence,b.review].every(present),
+    'Invalid bridge');
+  const url=new URL(dest.viewer);
+  url.searchParams.set('posicionamiento',b.target);
+  const link=Object.freeze({source:b.source,target:b.target,to:b.to,targetRevision:dest.revision,
+   kind:b.kind,condition:b.condition,evidence:httpsSource(b.evidence).href,review:b.review,url:url.href});
+  if(!links.has(b.source))links.set(b.source,[]);
+  links.get(b.source).push(link);
+ }
+ function read(params){
+  const request=readPosition(params,graph),view=positionMap(graph,request);
+  const selected=new Set(view.selection.map(n=>n.id));
+  const routes=new Map(view.selection.filter(n=>n.routeEdge).map(n=>[n.routeEdge,[n.id,n.parent]]));
+  const related=request.modo==='federated' ? [...selected].flatMap(id=>links.get(id)??[]) : [];
+  const boundary={space,revision,edition:graph.edition,mode:request.modo,
+   budget:{...view.budget},omittedByBudget:view.omittedByBudget,coverage:'UNKNOWN'};
+  // Route evidence is restricted to what the reading actually traversed.
+  function step(frame,claims=[]){
+   const required=['walk','step','producer','process','question','scope','capability','observedAt','consumer'];
+   check(required.every(k=>present(frame[k])&&frame[k]!=='UNKNOWN') &&
+    (frame.parent==null||present(frame.parent)&&frame.parent!==frame.step),'Invalid frame');
+   const seen=new Set();
+   const positions=claims.map(c=>{
+    check(present(c.id)&&!seen.has(c.id)&&selected.has(c.node)&&c.revision===revision&&c.space===space &&
+     present(c.locator)&&present(c.basis)&&present(c.evidence)&&
+     ['A','B','C','D','UNRESOLVED'].includes(c.role),'Invalid claim');
+    seen.add(c.id);
+    if(c.edge!=null)check(routes.get(c.edge)?.includes(c.node),'Unread relationship');
+    const core={};
+    for(const k of ['profileVersion','subjectScope','issuer','nativeResult','state']){
+     const v=c[k];
+     core[k]=v==null||typeof v==='string'&&!present(v)?'UNKNOWN':v;
+    }
+    const unknown=c.unknown??[];
+    check(Array.isArray(unknown)&&unknown.every(present),'Invalid qualifiers');
+    core.unknown=[...new Set([...unknown,...Object.keys(core).filter(k=>core[k]==='UNKNOWN')])];
+    return {id:c.id,node:c.node,edge:c.edge??null,locator:c.locator,evidence:c.evidence,
+     role:c.role,basis:c.basis,core};
+   });
+   return structuredClone({schema:WALK_VERSION,boundary,frame,positions});
+  }
+  return {view,related,step};
+ }
+ return {read};
+}
+
+// Values are opaque revision IDs for observations, bindings or scope. A change
+// requests review only. Supply the union of previous and current dependencies.
+export function reviewAffected(before,after,dependencies){
+ const changed=new Set(),reverse=new Map();
+ for(const key of new Set([...Object.keys(before),...Object.keys(after)])){
+  if(!Object.hasOwn(before,key)||!Object.hasOwn(after,key)||before[key]!==after[key])changed.add(key);
+ }
+ for(const [target,inputs] of Object.entries(dependencies)){
+  check(Array.isArray(inputs)&&inputs.every(present),'Invalid dependencies');
+  for(const key of inputs){
+   if(!reverse.has(key))reverse.set(key,[]);
+   reverse.get(key).push(target);
+  }
+ }
+ for(const key of changed)for(const target of reverse.get(key)??[])changed.add(target);
+ return [...changed].sort();
+}
