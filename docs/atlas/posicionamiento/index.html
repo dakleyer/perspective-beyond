@@ -1,44 +1,303 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>Positioning · Thought Atlas</title><meta name="description" content="Abre un mini mapa desde un documento de origen, combina etiquetas y amplía su lectura con un presupuesto de tokens.">
+<title>Perspective Beyond · Explore the Atlas</title><meta name="description" content="Explore connected ideas from a source page, follow a reading trail and expand the Atlas one connection at a time.">
 
-<link rel="stylesheet" href="../mapa/mapa.css"><script type="module" src="viewer.mjs?v=fuentes-1"></script>
+<link rel="stylesheet" href="../mapa/mapa.css">
 
 <style>.composition{display:grid;gap:.5rem;margin:1rem 0}.composition-row{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.7rem}.composition-row progress{grid-column:1/-1;width:100%;height:.35rem;accent-color:#9c7a36}.statline{display:flex;gap:1rem;flex-wrap:wrap}.statline strong{font:1.5rem Georgia,serif}.reading{max-height:25rem;overflow:auto;white-space:pre-wrap;font:1rem/1.7 Georgia,serif;border:1px solid #d6cbb8;padding:1rem}.map-dot.documento circle{fill:#182b37;stroke:#b1904c;stroke-width:3}.embed #intro,.embed #settings{display:none}#profile-title{font:1.15rem Georgia,serif}.weight-row{grid-template-columns:minmax(0,1fr) 6rem 4.5rem auto}@media(max-width:40rem){.weight-row{grid-template-columns:minmax(0,1fr) 5rem auto}.weight-row .weight-share{display:none}}</style>
 
 <style>.map-dot.concepto circle{fill:#765321}</style>
 
-</head><body><nav aria-label="Complete web reading" style="max-width:78rem;margin:18px auto;padding:14px 20px;border:1px solid #d8cfbe;background:#fffdf8;color:#182f39"><a href="https://integralmanagement.ch/atlas-reader/">Complete Atlas · web reader</a> · <a href="https://integralmanagement.ch/atlas-reader/entrada.txt">Self-contained assistant entry</a> · <a href="https://integralmanagement.ch/atlas-reader/clusters/">Clusters and reading paths</a></nav><main>
+<style>
+:root{--paper:#f6f3eb;--surface:#fffdf8;--ink:#18392f;--muted:#50665d;--link:#235a48;--line:#ded8c9;--gold:#8b642d}
+body{background:var(--paper)}body>nav{display:none!important}
+main{max-width:1220px;padding:24px clamp(16px,4vw,48px) 60px}
+#intro{background:linear-gradient(115deg,#183b30,#244f40);color:#fff9e9;padding:24px 30px 18px;border-radius:12px 12px 0 0;border-top:3px solid #c6a366}
+#intro .kicker{color:#e1c68e;margin-bottom:12px}
+h1{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:500;letter-spacing:-.03em;max-width:20ch;margin:0 0 12px}
+#intro .lead{font-size:1rem;color:#e4e6d9;max-width:65ch}
+#intro nav{gap:10px 24px;margin:18px 0 0;padding-top:14px;border-top:1px solid #ffffff27}
+#intro nav a{color:#e9dfc5;font-size:.83rem}
+.guide{margin:0;padding:13px 22px;background:#eee8d8;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;font-size:.88rem}
+.guide p{max-width:85ch;padding-top:9px;line-height:1.75}
+.panel{box-shadow:0 6px 24px #192b2011;border-radius:10px}
+#settings{padding:18px 22px;margin-top:18px}
+#settings>label{font-size:.9rem;margin-bottom:6px}
+#position{padding:11px 13px;border-color:#a4b3a5;background:#fff;line-height:1.5}
+#settings details{font-size:.88rem;border-top:1px solid var(--line);padding-top:10px;margin:10px 0}
+#settings>.actions{margin:14px 0 0}
+#settings .share-settings>.actions{margin-top:12px}
+button{border-radius:5px;padding:9px 14px;min-height:42px}
+button.secondary{background:transparent}
+summary{font-weight:600;min-height:24px}
+#status:empty{display:none}
+.trail-bar{background:#e8ede4;border:1px solid #ced8c9;border-left:3px solid #ad8b46;border-radius:8px;padding:12px 16px;margin:20px 0}
+.trail-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trail-controls button{padding:4px 10px;min-width:44px;min-height:44px}
+.trail-label{font-size:.78rem;color:#465e51}
+#trail-current{font-size:.86rem;flex:1;min-width:120px}
+.trail-bar details{margin:10px 0 0;font-size:.83rem}
+#trail-count{background:#fffaf0;border:1px solid #c2cbb8;border-radius:20px;padding:1px 8px;margin-left:5px}
+#trail-list{display:flex;gap:8px;list-style:none;padding:0;flex-wrap:wrap}
+#trail-list button{font-size:.82rem;padding:6px 10px;max-width:28ch;text-align:left;overflow-wrap:anywhere;line-height:1.4}
+#trail-list button[aria-current="true"]{background:#204b39;color:#fff}
+#result{padding:24px;margin-top:18px}
+.map-head .kicker{color:#6e763d}
+.map-head h2{font-weight:500;letter-spacing:-.025em;font-size:clamp(1.7rem,3vw,2.4rem)}
+.statline{padding:10px 0 13px;border-bottom:1px solid var(--line);gap:10px 26px}
+.statline strong{font:500 .84rem/1.5 system-ui,sans-serif;color:#506553}
+#frontier{font-size:.8rem;margin:10px 0 16px}
+.visual{grid-template-columns:minmax(0,1.3fr) minmax(230px,1fr);gap:24px}
+.plot{background:radial-gradient(ellipse at center,#fbfaf4,#f1eee4);border:1px solid #e0d9c8;border-radius:8px;padding:14px}
+#graph{height:clamp(300px,45vh,480px)}
+.ring{stroke:#d2ccb9}.map-dot circle{fill:#46745e;stroke:#fffdf4}
+.map-dot.documento circle{fill:#173c2d;stroke:#c3a05b}
+.map-dot.concepto circle{fill:#977847}
+.map-dot.selected circle{stroke:#d7ac52;stroke-width:4}
+#node-list{padding-left:24px;max-height:420px;scrollbar-width:thin}
+#node-list li{padding:2px 0;color:#9b8e73;font-size:.82rem}
+#node-list button{font-size:.91rem;line-height:1.5;padding:9px 12px;border-radius:5px;color:#294d3a;min-height:44px}
+#node-list button[aria-current="true"]{background:#e6ecdf;color:#1b3c2b}
+.connection{padding:18px;background:#f0f3e9;border:1px solid #d5deca;border-radius:8px;margin-bottom:22px}
+.connection nav{gap:8px;font-size:.83rem;align-items:center}
+.connection nav button{font-size:.8rem;text-align:left;padding:5px 9px;min-height:34px}
+.connection p:not(.kicker){font-size:.9rem;line-height:1.65}
+#node-summary{max-width:78ch;line-height:1.8}
+#inspector .composition{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;max-width:800px}
+#inspector>.actions{margin:20px 0}
+#profile-title{margin-top:18px;font-size:.9rem;font-weight:600}
+#result>details{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+#node-meta{font-size:.7rem}
+:focus-visible{outline:3px solid #9b7230;outline-offset:3px}
+@media(min-width:700px){#settings>.reading-settings,#settings>#weight-settings,#settings>details:not(.share-settings){display:inline-block;vertical-align:top;min-width:30%;margin-right:18px}#settings details[open]{display:block!important}}
+@media(max-width:700px){main{padding-top:12px}#intro{padding:24px 20px 20px}#intro nav{gap:10px 16px}#result{padding:16px}.visual{grid-template-columns:1fr;gap:16px}#graph{height:320px}#node-list{max-height:210px}.statline{gap:5px 18px}.trail-controls strong{flex-basis:100%}#inspector .composition{grid-template-columns:1fr}.connection nav{align-items:flex-start}.connection nav button{max-width:100%}#settings{padding:16px}.map-head{align-items:flex-start}}
+.embed .guide{display:none}
+@media(prefers-reduced-motion:no-preference){button,a{transition:background .15s ease,outline .15s ease}}
+</style><meta name="atlas-ui-version" content="walk-ui-1"></head><body><nav aria-label="Complete web reading" style="max-width:78rem;margin:18px auto;padding:14px 20px;border:1px solid #d8cfbe;background:#fffdf8;color:#182f39"><a href="https://integralmanagement.ch/atlas-reader/">Complete Atlas · web reader</a> · <a href="https://integralmanagement.ch/atlas-reader/entrada.txt">Self-contained assistant entry</a> · <a href="https://integralmanagement.ch/atlas-reader/clusters/">Clusters and reading paths</a></nav><main>
 
-<header id="intro"><p class="kicker">Perspective Beyond · Thought Atlas</p><h1>A positioning opens the map</h1><p class="lead">Start with a source document. Its cards link to other cards and concepts. Combine tags and increase the token budget to follow those relationships.</p><nav><a href="../">Complete Atlas</a><a href="../dialogos/">Dialogues</a><a href="README.md">How it works</a><a href="entrada.txt">Entry for your assistant</a><a href="../asistentes/">Self-contained sources</a><a href="../mental/">Atlas Mental · Mind Atlas</a></nav></header>
+<header id="intro"><p class="kicker">Perspective Beyond · Thought Atlas</p><h1>Follow an idea.<br>Find a new perspective.</h1><p class="lead">Enter through a page, explore its closest ideas, and keep a path back to what you have read.</p><nav><a href="../">Complete Atlas</a><a href="../dialogos/">Dialogues</a><a href="README.md">How it works</a><a href="entrada.txt">Entry for your assistant</a><a href="../asistentes/">Self-contained sources</a><a href="../mental/">Atlas Mental · Mind Atlas</a></nav></header>
 
-<p class="panel">At this stage, the Atlas complements navigation and understanding of the websites. Each page is an entry point to its cards, concepts, cases and sources; it retains the source URL and allows readers to go deeper, relate ideas and return to the original text. The test compares these directed reading paths with conventional web navigation through tokens consumed, source relevance and corpus understanding.</p>
+<details class="guide"><summary>How to explore the Atlas</summary><p>At this stage, the Atlas complements navigation and understanding of the websites. Each page is an entry point to its cards, concepts, cases and sources; it retains the source URL and allows readers to go deeper, relate ideas and return to the original text. The test compares these directed reading paths with conventional web navigation through tokens consumed, source relevance and corpus understanding.</p></details>
 
 <form id="settings" class="panel" hidden>
 
-<label for="position">Positioning · documento, ficha o URL</label><input id="position" name="posicionamiento" list="positions" required placeholder="E.g. https://jubap.eu/ or D-285"><datalist id="positions"></datalist>
+<label for="position">Start from a page, card or concept</label><input id="position" name="posicionamiento" list="positions" required placeholder="E.g. https://jubap.eu/ or D-285"><datalist id="positions"></datalist>
 
-<div class="fields"><div><label for="tokens">Token budget</label><input id="tokens" name="tokens" type="number" min="64" max="2000000" step="1" value="2000" required></div><div><label for="limit">Visible pieces in the diagram</label><input id="limit" name="max" type="number" min="1" max="120" value="60" required></div></div>
+<details class="reading-settings"><summary>Reading depth and map size</summary><div class="fields"><div><label for="tokens">Token budget</label><input id="tokens" name="tokens" type="number" min="64" max="2000000" step="1" value="2000" required></div><div><label for="limit">Visible pieces in the diagram</label><input id="limit" name="max" type="number" min="1" max="120" value="24" required></div></div></details>
 
-<details id="weight-settings" open><summary>Your tag combination</summary><p class="hint">These weights guide the entry. Each card also has its own tag composition, which you can consult by selecting it.</p><div class="actions"><select id="topic" aria-label="Tag"></select><button id="add-weight" type="button" class="secondary">Add weight</button></div><div id="weights"></div><label class="checkbox"><input id="only" type="checkbox" name="solo" value="1"> Use only cards with one of the chosen thematic tags</label></details>
+<details id="weight-settings"><summary>Your tag combination</summary><p class="hint">These weights guide the entry. Each card also has its own tag composition, which you can consult by selecting it.</p><div class="actions"><select id="topic" aria-label="Tag"></select><button id="add-weight" type="button" class="secondary">Add weight</button></div><div id="weights"></div><label class="checkbox"><input id="only" type="checkbox" name="solo" value="1"> Use only cards with one of the chosen thematic tags</label></details>
 
 <details><summary>Scope and traversal</summary><div class="fields"><div><label for="site">Entry cluster</label><select id="site" name="site"></select></div><div><label for="mode">Scope</label><select id="mode" name="modo"><option value="federated">Federated</option><option value="closed">Closed</option><option value="porous">Porous</option></select></div><div id="bridge-field" hidden><label for="bridge">Bridge between clusters</label><select id="bridge" name="puente"></select></div><div><label for="network">Reading</label><select id="network" name="red"><option value="ideas">Cards and concepts</option><option value="documentos">Connected cards</option></select></div><div><label for="direction">Relationship direction</label><select id="direction" name="sentido"><option value="ambas">Both directions</option><option value="salientes">Outgoing relationships</option><option value="entrantes">Incoming relationships</option></select></div></div></details>
 
-<div class="actions"><button type="submit">Open mini-map</button><button type="button" class="secondary" id="copy-link" disabled>Copy positioning</button><button type="button" class="secondary" id="copy-assistant" disabled>Copy URL for my assistant</button><button type="button" class="secondary" id="download-text" disabled>Download reading</button><button type="button" class="secondary" id="download-json" disabled>Download map</button></div><div class="actions"><label for="source-format">Create from this source</label><select id="source-format" style="width:auto"><option value="conversacion">Conversation</option><option value="web">Web page</option><option value="audio">Audio</option><option value="video">Video</option><option value="documento">Document</option></select><button type="button" class="secondary" id="download-source" disabled>Download source for my assistant</button><a href="../asistentes/README.md">How to use it</a></div><textarea id="copy-fallback" aria-label="Text to copy" hidden readonly></textarea></form>
+<div class="actions"><button type="submit">Explore this positioning</button></div><details class="share-settings"><summary>Share, export and connect your assistant</summary><div class="actions"><button type="button" class="secondary" id="copy-link" disabled>Copy positioning</button><button type="button" class="secondary" id="copy-assistant" disabled>Copy URL for my assistant</button><button type="button" class="secondary" id="download-text" disabled>Download reading</button><button type="button" class="secondary" id="download-json" disabled>Download map</button></div><div class="actions"><label for="source-format">Create from this source</label><select id="source-format" style="width:auto"><option value="conversacion">Conversation</option><option value="web">Web page</option><option value="audio">Audio</option><option value="video">Video</option><option value="documento">Document</option></select><button type="button" class="secondary" id="download-source" disabled>Download source for my assistant</button><a href="../asistentes/README.md">How to use it</a></div></details><textarea id="copy-fallback" aria-label="Text to copy" hidden readonly></textarea></form>
 
+
+<section id="trail" class="trail-bar" aria-label="Your reading trail" hidden>
+ <div class="trail-controls">
+  <button id="trail-back" type="button" class="secondary" aria-label="Previous reading" disabled>←</button>
+  <button id="trail-next" type="button" class="secondary" aria-label="Next reading" disabled>→</button>
+  <span class="trail-label">Your reading trail</span>
+  <strong id="trail-current"></strong>
+ </div>
+ <details><summary>View trail <span id="trail-count">0</span></summary>
+  <p class="hint">Kept in this browser tab. Use any step to return to its map and reading settings.</p>
+  <ol id="trail-list"></ol>
+  <div class="actions"><button id="trail-export" type="button" class="secondary">Export my trail</button><button id="trail-clear" type="button" class="secondary">Clear trail</button></div>
+ </details>
+</section>
 <p id="status" role="status">Loading cards and documents…</p>
 
 <section class="panel" id="result" hidden><div class="map-head"><div><p class="kicker">Positioning</p><h2 id="map-title"></h2><p id="map-info" class="hint"></p></div><a id="open-full" href="./" hidden target="_blank" rel="noopener">Open complete mini-map</a></div>
 
-<div id="stats" class="statline"></div><p id="frontier" class="hint"></p>
+<div id="stats" class="statline"></div><p id="frontier" class="hint"></p><button id="expand-reading" type="button" class="secondary" hidden>Include the next connection</button>
 
 <div class="visual"><div class="plot"><svg id="graph" role="group" aria-label="Mini-map from this positioning" preserveAspectRatio="xMidYMid meet"></svg><p class="hint">The document is at the centre. The rings show traversal through its connections.</p><label class="checkbox"><input id="extra" type="checkbox"> Also show cross-relationships</label></div><aside aria-label="Mini-map pieces"><ol id="node-list"></ol></aside></div>
 
-<section id="inspector" class="inspector"><p id="node-meta" class="kicker"></p><h3 id="node-title"></h3><p id="node-summary"></p><p id="profile-title">This card's tag composition</p><div class="composition" id="composition"></div><div class="actions" id="node-links"></div><details><summary>Relationships of this piece</summary><ul id="node-edges"></ul></details></section>
+<section id="inspector" class="inspector"><div class="connection"><p class="kicker">Why this connection</p><nav id="connection-path" aria-label="Connection path"></nav><p id="connection-reason"></p></div><p id="node-meta" class="kicker"></p><h3 id="node-title"></h3><p id="node-summary"></p><p id="profile-title">This card's tag composition</p><div class="composition" id="composition"></div><div class="actions" id="node-links"></div><details><summary>Relationships of this piece</summary><ul id="node-edges"></ul></details></section>
 
 <details><summary>Reading included in this budget</summary><p class="hint" id="accounting"></p><div id="reading" class="reading"></div></details><details><summary>Source document readings</summary><ul id="document-cards"></ul></details></section>
 
 <noscript><p>Consult the <a href="entrada.txt">text reading protocol</a> or the <a href="preparados/index.html">prepared positionings</a>.</p></noscript>
 
-</main></body></html>
+</main><script type="module">
+import {readPosition,positionParams,publicAtlas,WALK_VERSION} from '../positioning.mjs';
+import {assistantSource} from '../asistentes/source.mjs';
+const get=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
+const initial=new URLSearchParams(location.search),embedded=initial.get('embed')==='1';
+if(embedded)document.body.classList.add('embed');
+const number=new Intl.NumberFormat('en'),percent=new Intl.NumberFormat('en',{style:'percent',maximumFractionDigits:2});
+const element=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
+const svg=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);return n;};
+function link(url,label){const a=element('a',label);a.href=url;return a;}
+const type=n=>n.type==='ficha'?'Card':n.type==='concepto'?'Concept':'Source document';
+async function start(){
+ const response=await fetch('../mapa/grafo.json?v=posicionamiento-2');if(!response.ok)throw Error('The Atlas is not available now.');const graphText=await response.text(),graph=JSON.parse(graphText);let profileText='';
+ const pageViewsResponse=await fetch('../web-lenses/profiles.json');if(pageViewsResponse.ok){profileText=await pageViewsResponse.text();const pageViews=JSON.parse(profileText);for(const doc of pageViews.documents){const at=graph.documents.findIndex(d=>d.id===doc.id);if(at<0)graph.documents.push(doc);else graph.documents[at]=doc;}graph.webPageViews=pageViews.pages;}
 
+ const revision='sha256:'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(graphText+'\n---profiles---\n'+profileText)))).map(b=>b.toString(16).padStart(2,'0')).join('');
+ const kernel=publicAtlas(graph,{id:'perspective-beyond',visibility:'public',edition:graph.edition,revision});
+ const all=new Map(graph.nodes.map(n=>[n.id,n])),labels=new Map(Object.entries(graph.topics).map(([k,v])=>['tema:'+k,v]));
+ for(const[k,v]of Object.entries(graph.clusters))labels.set('cluster:'+k,v);
+ for(const[k,v]of Object.entries(graph.voices))labels.set('voz:'+k,v.label);
+ for(const n of graph.nodes)if(n.type==='concepto')labels.set('concepto:'+n.id,n.title);
+ const weights=new Map();let result,selected,byId,currentRead;
+
+ const storageKey='perspective-beyond-walk-ui-v1';
+ let trail=[],cursor=-1,replaying=false;
+ try {
+  const saved=JSON.parse(sessionStorage.getItem(storageKey)||'null');
+  if(saved?.revision===revision&&Array.isArray(saved.trail)){
+   trail=saved.trail.filter(s=>typeof s.params==='string'&&typeof s.title==='string'&&s.record?.schema===WALK_VERSION).slice(-12);
+   cursor=Number.isInteger(saved.cursor)?Math.max(-1,Math.min(saved.cursor,trail.length-1)):trail.length-1;
+  }
+ } catch {}
+ const saveTrail=()=>{
+  try{sessionStorage.setItem(storageKey,JSON.stringify({revision,trail,cursor}));}catch{}
+ };
+ function renderTrail(){
+  get('trail').hidden=embedded||!trail.length;
+  get('trail-count').textContent=String(trail.length);
+  get('trail-current').textContent=trail[cursor]?.title||'';
+  get('trail-back').disabled=cursor<=0;
+  get('trail-next').disabled=cursor>=trail.length-1;
+  const list=get('trail-list');
+  list.replaceChildren(...trail.map((s,i)=>{
+   const li=element('li'),b=element('button',s.title+' · '+new URLSearchParams(s.params).get('tokens')+' tokens');
+   b.type='button'; b.className='secondary';b.setAttribute('aria-current',String(i===cursor));
+   b.addEventListener('click',()=>restoreTrail(i));li.append(b);return li;
+  }));
+ }
+ function remember(r){
+  if(embedded)return;
+  if(replaying){saveTrail();renderTrail();return;}
+  const params=positionParams(r.request).toString();
+  if(trail[cursor]?.params===params){renderTrail();return;}
+  trail=trail.slice(0,cursor+1);
+  const stepId=crypto.randomUUID();
+  const record=currentRead.step({
+   walk:trail[0]?.record.frame.walk||crypto.randomUUID(),step:stepId,
+   ...(trail.length?{parent:trail.at(-1).record.frame.step}:{}),
+   producer:'Visitor',process:'Read a source-centred selection',
+   question:'Explore relationships around '+r.position.title,
+   scope:'The selected public reading',capability:'Public Atlas catalogue and reading selector',
+   observedAt:new Date().toISOString(),consumer:'Visitor'
+  });
+  trail.push({title:r.position.title,params,record});
+  trail=trail.slice(-12);cursor=trail.length-1;saveTrail();renderTrail();
+ }
+ function restoreTrail(i){
+  if(!trail[i])return;cursor=i;replaying=true;
+  try {update(new URLSearchParams(trail[i].params),true);}
+  finally {replaying=false;}
+ }
+ get('trail-back').addEventListener('click',()=>restoreTrail(cursor-1));
+ get('trail-next').addEventListener('click',()=>restoreTrail(cursor+1));
+ get('trail-clear').addEventListener('click',()=>{
+  trail=[];cursor=-1;saveTrail();renderTrail();
+  get('status').textContent='Reading trail cleared for this tab.';
+ });
+ get('trail-export').addEventListener('click',()=>download(
+  JSON.stringify({schema:WALK_VERSION,revision,steps:trail.map(t=>t.record)},null,2),
+  'my-atlas-reading-trail.json','application/json;charset=utf-8'
+ ));
+ function showConnection(n){
+  const chain=[];let at=n;const seen=new Set();
+  while(at&&!seen.has(at.id)){
+   seen.add(at.id);chain.unshift(at);at=result.selection.find(s=>s.id===at.parent)||all.get(at.parent);
+  }
+  const route=get('connection-path');route.replaceChildren();
+  const origin=element('span',result.position.title);origin.className='path-origin';route.append(origin);
+  for(const entry of chain){
+   if(entry.id===result.center)continue;
+   route.append(element('span','→'));
+   if(byId.has(entry.id)){
+    const b=element('button',entry.title);b.type='button';b.className='secondary';b.addEventListener('click',()=>inspect(entry.id));route.append(b);
+   }else route.append(element('span',entry.title));
+  }
+  get('connection-reason').textContent=n.id===result.center
+   ?'Your starting document. Select a neighbouring card to trace how it enters this reading.'
+   :n.routeReading||n.via||'This piece is reached through the Atlas relationships under your selected topics and reading budget.';
+  const proof=result.edges.find(e=>e.id===n.routeEdge);
+  if(proof)get('connection-reason').textContent=proof.reading||proof.kind||get('connection-reason').textContent;
+  const template=get('connection-reason').textContent.match(/^Desde «(.+)», el enlace «(.+)» abre «(.+)»\.$/);if(template)get('connection-reason').textContent='From '+template[1]+', the relationship “'+template[2]+'” leads to '+template[3]+'.';
+ }
+
+ for(const[k,label]of labels)get('topic').add(new Option(label,k));
+ get('site').add(new Option('The whole constellation','all'));for(const[k,v]of Object.entries(graph.clusters))get('site').add(new Option(v,k));
+ for(const d of graph.documents){const o=element('option');o.value=d.url;o.label=d.title;get('positions').append(o);}
+ for(const n of graph.nodes){const o=element('option');o.value=n.id;o.label=n.title;get('positions').append(o);}
+ function bridges(){
+  const selected=get('bridge').value,keys=Object.keys(graph.entryRoutes.clusters[get('site').value]?.porous??{});
+  get('bridge').replaceChildren(...keys.map(id=>{const e=graph.edges.find(e=>e[0]==='documento:'+id);return new Option(e?all.get(e[1]).title+' → '+all.get(e[2]).title:id,id);}));
+  if(keys.includes(selected))get('bridge').value=selected;get('bridge-field').hidden=get('mode').value!=='porous';
+ }
+ function weightRows(){
+  get('weights').replaceChildren();const total=[...weights.values()].reduce((s,v)=>s+Number(v),0);
+  for(const[k,v]of weights){const row=element('div');row.className='weight-row';const input=element('input');input.type='number';input.min='.0001';input.max='10000';input.step='any';input.value=v;input.required=true;input.setAttribute('aria-label','Weight of '+labels.get(k));input.addEventListener('input',()=>{weights.set(k,input.value);const total=[...weights.values()].reduce((s,v)=>s+Number(v),0);for(const r of get('weights').children)r.querySelector('.weight-share').textContent=total>0?percent.format(Number(weights.get(r.dataset.key))/total):'';});
+   const share=element('span',total>0?percent.format(Number(v)/total):'');share.className='weight-share';row.dataset.key=k;
+   const remove=element('button','Remove');remove.type='button';remove.className='secondary';remove.addEventListener('click',()=>{weights.delete(k);weightRows();});row.append(element('span',labels.get(k)),input,share,remove);get('weights').append(row);}
+ }
+ get('add-weight').addEventListener('click',()=>{if(!weights.has(get('topic').value)&&weights.size<20){weights.set(get('topic').value,1);weightRows();}});
+ get('mode').addEventListener('change',bridges);get('site').addEventListener('change',bridges);
+ const mapURL=(r,embed=false)=>{const u=new URL('./',location.href);u.search=positionParams(r);if(embed)u.searchParams.set('embed','1');return u;};
+ function inspect(id){
+  selected=id;const n=byId.get(id);showConnection(n);get('node-meta').textContent=type(n)+' · '+(n.distance===0?'starting point':n.distance===1?'one connection from the document':n.distance+' connections from the document');get('node-title').textContent=n.title;get('node-summary').textContent=n.summary||n.readingSummary||'';
+  get('composition').replaceChildren();get('profile-title').hidden=!Object.keys(n.tagWeights??{}).length;
+  for(const[k,w]of Object.entries(n.tagWeights??{}).sort((a,b)=>b[1]-a[1])){const row=element('div');row.className='composition-row';const bar=element('progress');bar.max=1;bar.value=w;bar.setAttribute('aria-label',graph.topics[k]+' '+percent.format(w));row.append(element('span',graph.topics[k]),element('strong',percent.format(w)),bar);get('composition').append(row);}
+  const next=new URL('./',location.href);const p=positionParams(result.request);p.set('posicionamiento',n.type==='documento'?result.position.url:n.id);next.search=p;
+  get('node-links').replaceChildren(link(n.url,n.type==='documento'?'Open source document':'Open card'),link(next.href,'Use as positioning'));
+  const reposition=get('node-links').querySelectorAll('a')[1];reposition.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();update(new URLSearchParams(next.search),true);get('trail').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+  if(n.original&&n.original!==n.url)get('node-links').append(link(n.original,'Original source'));
+  get('node-edges').replaceChildren();for(const e of result.edges.filter(e=>e.from===id||e.to===id)){const other=byId.get(e.from===id?e.to:e.from);const li=element('li');li.append(element('strong',(e.from===id?'→ ':'← ')+other.title),element('p',e.reading||e.kind));get('node-edges').append(li);}
+  for(const b of get('node-list').querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.id===id));
+  for(const dot of get('graph').querySelectorAll('.map-dot'))dot.classList.toggle('selected',dot.dataset.id===id);
+ }
+ function draw(){
+  const plot=get('graph');plot.replaceChildren();const groups=result.layers.map(l=>result.nodes.filter(n=>n.distance===l.distance)),radii=[0];
+  for(let i=1;i<groups.length;i++)radii[i]=Math.max(radii[i-1]+75,groups[i].length*27/(2*Math.PI));
+  const radius=Math.max(170,(radii.findLast((_,i)=>groups[i].length)??0)+35),center=radius;plot.setAttribute('viewBox',`0 0 ${radius*2} ${radius*2}`);
+  const defs=svg('defs',{}),marker=svg('marker',{id:'pos-arrow',markerWidth:7,markerHeight:7,refX:6,refY:3,orient:'auto',viewBox:'0 0 6 6'});marker.append(svg('path',{d:'M0 0 L6 3 L0 6 Z',fill:'#758d94'}));defs.append(marker);plot.append(defs);
+  const positions=new Map();groups.forEach((group,d)=>{if(d&&group.length)plot.append(svg('circle',{class:'ring',cx:center,cy:center,r:radii[d]}));group.forEach((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/group.length+d*.2;positions.set(n.id,{x:center+radii[d]*Math.cos(a),y:center+radii[d]*Math.sin(a),r:d?12:20});});});
+  for(const e of result.edges){if(!e.route&&!get('extra').checked)continue;const a=positions.get(e.from),b=positions.get(e.to);if(!a||!b)continue;const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);if(!length)continue;const x=dx/length,y=dy/length;plot.append(svg('line',{x1:a.x+x*a.r,y1:a.y+y*a.r,x2:b.x-x*(b.r+2),y2:b.y-y*(b.r+2),class:e.route?'map-edge':'map-edge cross','marker-end':'url(#pos-arrow)'}));}
+  result.nodes.forEach((n,i)=>{const p=positions.get(n.id),dot=svg('g',{class:'map-dot '+n.type+(n.id===selected?' selected':''),role:'button',tabindex:0,'aria-label':n.title});dot.dataset.id=n.id;const title=svg('title',{});title.textContent=n.title;const label=svg('text',{x:p.x,y:p.y});label.textContent=i+1;dot.append(title,svg('circle',{cx:p.x,cy:p.y,r:p.r}),label);dot.addEventListener('click',()=>inspect(n.id));dot.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();inspect(n.id);}});plot.append(dot);});
+ }
+ function display(r){
+  result=r;selected=r.center;byId=new Map(r.nodes.map(n=>[n.id,n]));get('result').hidden=false;get('map-title').textContent=r.position.title;get('map-info').textContent=r.position.url;
+  get('stats').replaceChildren(...[number.format(r.budget.used)+' / '+number.format(r.budget.limit)+' reading tokens',r.selected+' selected cards and concepts',r.shown+' visible pieces'].map(x=>element('strong',x)));
+  get('frontier').textContent=(r.omittedInDiagram?r.omittedInDiagram+' additional pieces are in the downloadable reading. ':'')+(r.budget.nextBlock?'The next addition requires '+Math.max(0,r.budget.used+r.budget.nextBlock-r.budget.limit)+' more tokens.':'Explore another starting point or adjust your topics to open a different reading.');
+  get('expand-reading').hidden=!r.budget.nextBlock;get('expand-reading').disabled=r.budget.used+r.budget.nextBlock>2000000;
+  get('node-list').replaceChildren(...r.nodes.map(n=>{const li=element('li'),b=element('button',n.title+' · '+type(n));b.type='button';b.dataset.id=n.id;b.addEventListener('click',()=>inspect(n.id));li.append(b);return li;}));
+  get('reading').textContent=r.reading;get('accounting').textContent='Reading accounting with '+r.budget.encoding+': '+r.budget.accounting;
+  get('document-cards').replaceChildren(...(r.position.fichas.length?r.position.fichas:r.position.entrySources??[]).map(id=>{const li=element('li');li.append(link(all.get(id).url,all.get(id).title));return li;}));
+  get('open-full').hidden=!embedded;get('open-full').href=mapURL(r.request).href;get('status').textContent='';remember(r);for(const id of ['copy-link','copy-assistant','download-text','download-json','download-source'])get(id).disabled=false;draw();inspect(selected);
+ }
+
+ function syncForm(r){
+  get('position').value=r.posicionamiento;
+  get('tokens').value=r.tokens;get('limit').value=r.max;
+  get('mode').value=r.modo;get('site').value=r.site||'all';
+  get('network').value=r.red;get('direction').value=r.sentido;
+  weights.clear();for(const w of r.pesos)weights.set(w.tag,w.value);
+  get('only').checked=r.solo;weightRows();bridges();
+  if(r.puente)get('bridge').value=r.puente;
+ }
+
+ function update(p,change){try{currentRead=kernel.read(p);display(currentRead.view);syncForm(result.request);if(change)history.replaceState(null,'',mapURL(result.request));}catch(e){get('status').textContent=e.message;for(const id of ['copy-link','copy-assistant','download-text','download-json','download-source'])get(id).disabled=true;}}
+ get('settings').addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams(new FormData(get('settings')));for(const key of ['rol','lectura','enfoque','instruccion'])if(initial.has(key))p.set(key,initial.get(key));for(const[k,v]of weights)p.append('peso',k+':'+v);if(!get('only').checked)p.delete('solo');update(p,true);});
+ get('extra').addEventListener('change',draw);
+ get('expand-reading').addEventListener('click',()=>{const p=positionParams(result.request);p.set('tokens',Math.max(result.request.tokens+1,result.budget.used+result.budget.nextBlock));update(p,true);});
+ async function copy(text){get('copy-fallback').value=text;try{await navigator.clipboard.writeText(text);get('status').textContent='Copied.';}catch{get('copy-fallback').hidden=false;get('copy-fallback').focus();get('copy-fallback').select();}}
+ get('copy-link').addEventListener('click',()=>{const u=new URL('https://dakleyer.github.io/perspective-beyond/atlas/posicionamiento/');u.search=positionParams(result.request);copy(u.href);});
+ get('copy-assistant').addEventListener('click',()=>{const prepared=graph.webPageViews?.find(p=>p.document===result.position.id&&p.tokens===result.request.tokens);const u=new URL(prepared?'../web-lenses/selections/'+prepared.selection.replace('.json','.txt'):'../web-lenses/entry.txt','https://dakleyer.github.io/perspective-beyond/atlas/posicionamiento/');u.search=positionParams(result.request);for(const key of ['rol','lectura','instruccion'])if(initial.has(key))u.searchParams.set(key,initial.get(key));copy(u.href);});
+ function download(text,name,mime){const u=URL.createObjectURL(new Blob([text],{type:mime})),a=link(u,name);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+ get('download-text').addEventListener('click',()=>download(result.reading,'atlas-posicionamiento.md','text/markdown;charset=utf-8'));
+ get('download-json').addEventListener('click',()=>download(JSON.stringify(result,null,2),'atlas-posicionamiento.json','application/json;charset=utf-8'));
+ get('download-source').addEventListener('click',()=>{try{const source=assistantSource(result,graph,{format:get('source-format').value});download(source.text,'atlas-fuente-asistente.txt','text/plain;charset=utf-8');get('status').textContent='Self-contained source downloaded: texts, relationships and configuration.';}catch(e){get('status').textContent=e.message;}});
+ let request;try{request=readPosition(initial,graph);}catch(e){get('status').textContent=e.message;}
+ const defaults=request??readPosition(new URLSearchParams(),graph);
+ get('position').value=request?.posicionamiento??initial.get('posicionamiento')??initial.get('centro')??defaults.posicionamiento;get('tokens').value=defaults.tokens;get('limit').value=defaults.max;get('site').value=defaults.site??all.get(defaults.position.focus??defaults.position.seeds?.[0]??defaults.position.fichas[0])?.clusters[0]??'all';get('mode').value=defaults.modo;get('network').value=defaults.red;get('direction').value=defaults.sentido;bridges();if(defaults.puente)get('bridge').value=defaults.puente;
+ for(const p of defaults.pesos)weights.set(p.tag,p.value);get('only').checked=defaults.solo;weightRows();get('settings').hidden=embedded;if(request){currentRead=kernel.read(initial);display(currentRead.view);}
+}
+start().catch(e=>get('status').textContent=e.message);
+
+</script></body></html>
