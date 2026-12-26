@@ -1,0 +1,539 @@
+{
+  "schema": "mind-atlas/page-window-v1",
+  "graphSHA256": "c636a5c04262f19fd63bb1650067c0b24190e2a04196c82ff1be053ad3f30cfc",
+  "profile": {
+    "key": "totonacapan:3024",
+    "url": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+    "title": "La estética del Totonacapan: color, oficio y dignidad serena",
+    "lang": "es",
+    "cluster": "totonacapan",
+    "position": "import-doc:web-source:2aad4daa48ca19b23bc81d",
+    "document": "import-doc:web-source:2aad4daa48ca19b23bc81d",
+    "seedIds": [
+      "web-source:2aad4daa48ca19b23bc81d"
+    ],
+    "seedKind": "document-fichas",
+    "weights": {
+      "documentacion": 100
+    },
+    "tokens": 2200,
+    "max": 11,
+    "mode": "federated",
+    "params": "posicionamiento=import-doc%3Aweb-source%3A2aad4daa48ca19b23bc81d&tokens=2200&max=11&red=ideas&sentido=ambas&modo=federated&site=totonacapan&rol=lector&lectura=explore&enfoque=personalizado&peso=tema%3Adocumentacion%3A100.0",
+    "selection": "totonacapan-3024.json",
+    "graphURL": "https://dakleyer.github.io/perspective-beyond/atlas/posicionamiento/?posicionamiento=import-doc%3Aweb-source%3A2aad4daa48ca19b23bc81d&tokens=2200&max=11&red=ideas&sentido=ambas&modo=federated&site=totonacapan&rol=lector&lectura=explore&enfoque=personalizado&peso=tema%3Adocumentacion%3A100.0",
+    "usedTokens": 1774,
+    "selected": 6,
+    "shown": 7
+  },
+  "result": {
+    "schema": "perspective-beyond/positioning-v1.3",
+    "edition": "2026-11-04-institutional-entry-1",
+    "request": {
+      "posicionamiento": "import-doc:web-source:2aad4daa48ca19b23bc81d",
+      "tokens": 2200,
+      "max": 11,
+      "rol": "lector",
+      "lectura": "explore",
+      "enfoque": "personalizado",
+      "instruccion": "",
+      "red": "ideas",
+      "sentido": "ambas",
+      "modo": "federated",
+      "site": "totonacapan",
+      "puente": null,
+      "solo": false,
+      "pesos": [
+        {
+          "tag": "tema:documentacion",
+          "value": 100,
+          "normalized": 1
+        }
+      ]
+    },
+    "position": {
+      "id": "import-doc:web-source:2aad4daa48ca19b23bc81d",
+      "title": "La estética del Totonacapan: color, oficio y dignidad serena",
+      "url": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+      "fichas": [
+        "web-source:2aad4daa48ca19b23bc81d"
+      ],
+      "aliases": [],
+      "header": "# Positioning — La estética del Totonacapan: color, oficio y dignidad serena\nSource document: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\n",
+      "headerEn": "# Positioning — La estética del Totonacapan: color, oficio y dignidad serena\nSource document: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\n",
+      "headerTokens": 45,
+      "headerTokensEn": 45,
+      "type": "documento",
+      "focus": null,
+      "seeds": [
+        "web-source:2aad4daa48ca19b23bc81d"
+      ]
+    },
+    "budget": {
+      "limit": 2200,
+      "used": 1774,
+      "remaining": 426,
+      "nextBlock": 522,
+      "encoding": "o200k_base",
+      "accounting": "Sum of independently encoded blocks: document header, card and incoming relationship. The budget applies to selected reading content."
+    },
+    "reachable": 2904,
+    "selected": 6,
+    "shown": 7,
+    "omittedByBudget": 2898,
+    "omittedInDiagram": 0,
+    "layers": [
+      {
+        "distance": 0,
+        "selected": 0,
+        "shown": 1
+      },
+      {
+        "distance": 1,
+        "selected": 1,
+        "shown": 1
+      },
+      {
+        "distance": 2,
+        "selected": 5,
+        "shown": 5
+      }
+    ],
+    "center": "import-doc:web-source:2aad4daa48ca19b23bc81d-entrada",
+    "localCore": [],
+    "coreDocument": null,
+    "nodes": [
+      {
+        "id": "import-doc:web-source:2aad4daa48ca19b23bc81d-entrada",
+        "title": "La estética del Totonacapan: color, oficio y dignidad serena",
+        "type": "documento",
+        "url": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "original": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "summary": "Document from which this positioning opens.",
+        "tags": [],
+        "tagWeights": {},
+        "clusters": [
+          "eu",
+          "net",
+          "us",
+          "tegrity",
+          "imsv",
+          "totonacapan",
+          "mobility",
+          "latinoempresa",
+          "research",
+          "dialogos",
+          "talent"
+        ],
+        "distance": 0,
+        "parent": null
+      },
+      {
+        "id": "web-source:2aad4daa48ca19b23bc81d",
+        "title": "La estética del Totonacapan: color, oficio y dignidad serena",
+        "original": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-2aad4daa48ca19b23bc81d-106235b135.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Entre la costa del Golfo y las sierras, el Totonacapan reúne paisajes y prácticas de pueblos tutunakú, nahuas, otomíes, tepehuas y otras comunidades de su entorno. Hablar de su estética es atender a esa diversidad: la luz de los ríos, los materiales del taller, los textiles y las formas de habitar y celebrar.\n\nNuestra mirada editorial busca mostrar el color junto con el trabajo que lo hace posible. La belleza se reconoce en una combinación de materiales, una manera de preparar la ceremonia o la atención de quien realiza una tarea. Nos interesa conservar esas relaciones para que la imagen permita conocer algo del lugar y de las personas.Río Tecolutla y vegetación ribereña. Archivo histórico Ecoaldea / Instituto Internacional de Cultura del Totonacapan, 2012.\n\nEl recorrido desde el litoral hacia las tierras bajas y las sierras cambia la luz, la vegetación y las formas de ocupar el espacio. El agua refleja los colores de la ribera; un sendero, una casa o un cultivo permiten reconocer maneras de relacionarse con el terreno. Esas escenas ayudan a leer el paisaje como un lugar habitado.",
+        "reading": "Entre la costa del Golfo y las sierras, el Totonacapan reúne paisajes y prácticas de pueblos tutunakú, nahuas, otomíes, tepehuas y otras comunidades de su entorno. Hablar de su estética es atender a esa diversidad: la luz de los ríos, los materiales del taller, los textiles y las formas de habitar y celebrar.\n\nNuestra mirada editorial busca mostrar el color junto con el trabajo que lo hace posible. La belleza se reconoce en una combinación de materiales, una manera de preparar la ceremonia o la atención de quien realiza una tarea. Nos interesa conservar esas relaciones para que la imagen permita conocer algo del lugar y de las personas.Río Tecolutla y vegetación ribereña. Archivo histórico Ecoaldea / Instituto Internacional de Cultura del Totonacapan, 2012.\n\nEl recorrido desde el litoral hacia las tierras bajas y las sierras cambia la luz, la vegetación y las formas de ocupar el espacio. El agua refleja los colores de la ribera; un sendero, una casa o un cultivo permiten reconocer maneras de relacionarse con el terreno. Esas escenas ayudan a leer el paisaje como un lugar habitado.",
+        "sourceTextSha256": "812684ad666b3d812f479502bda5c3e102fdb4336fe0338654accdb6bd664a32",
+        "sourceRevision": "2026-12-05T20:45:58",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 337,
+        "documentId": "import-doc:web-source:2aad4daa48ca19b23bc81d",
+        "distance": 1,
+        "parent": "import-doc:web-source:2aad4daa48ca19b23bc81d-entrada",
+        "routeEdge": null,
+        "affinity": 1
+      },
+      {
+        "id": "web-source:322f11ad7a08e562242bc4",
+        "title": "Refuge de cultures",
+        "original": "https://totonacapan.com/fr-totonacapan/refuge-de-cultures/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-322f11ad7a08e562242bc4-658209a36e.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Femmes totonaquesBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.Danse des Quetzales à CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.\n\nDepuis des millénaires, le Totonacapan occupe une place singulière comme couloir d’échanges entre peuples et civilisations, d’abord entre Olmèques, Mayas et Mexicas, puis sur les routes de la première mondialisation entre l’Asie, les Amériques et l’Europe. Des produits, des innovations et des apports culturels qui ont profondément marqué le monde y ont circulé.\n\nDans le même temps, il a été un refuge pour la continuité culturelle de peuples millénaires. Dans sa géographie montagneuse, boisée et morcelée, ils ont trouvé les conditions nécessaires à la préservation de leurs langues, de leurs rites, de leurs savoirs et de leurs modes de vie au fil des siècles.",
+        "reading": "Femmes totonaquesBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.Danse des Quetzales à CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.\n\nDepuis des millénaires, le Totonacapan occupe une place singulière comme couloir d’échanges entre peuples et civilisations, d’abord entre Olmèques, Mayas et Mexicas, puis sur les routes de la première mondialisation entre l’Asie, les Amériques et l’Europe. Des produits, des innovations et des apports culturels qui ont profondément marqué le monde y ont circulé.\n\nDans le même temps, il a été un refuge pour la continuité culturelle de peuples millénaires. Dans sa géographie montagneuse, boisée et morcelée, ils ont trouvé les conditions nécessaires à la préservation de leurs langues, de leurs rites, de leurs savoirs et de leurs modes de vie au fil des siècles.",
+        "sourceTextSha256": "492f3cd7a76d9fe9214dba84e4a3dcb1fadd6bb09a15ccf21e4961402c2378cc",
+        "sourceRevision": "2026-11-13T21:56:42",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 310,
+        "documentId": "import-doc:web-source:322f11ad7a08e562242bc4",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:d80d867883aefb534785e52c",
+        "affinity": 1
+      },
+      {
+        "id": "web-source:3ab1df00def37fb2d8dc3e",
+        "title": "A refuge for cultures",
+        "original": "https://totonacapan.com/en-totonacapan/a-refuge-for-cultures/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-3ab1df00def37fb2d8dc3e-2b19248e2c.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Totonac womenBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.The Quetzales dance in CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.\n\nFor millennia, Totonacapan has occupied a distinctive position as a corridor of exchange between peoples and civilisations, first among Olmecs, Maya and Mexica and later along the routes of the first wave of globalisation between Asia, the Americas and Europe. Products, innovations and cultural contributions that profoundly affected the world circulated from here.\n\nAt the same time it offered a refuge for cultural continuity. Peoples with millennia of history found in its mountainous, forested and fragmented geography the conditions to preserve languages, rituals, knowledge and ways of life over the centuries.",
+        "reading": "Totonac womenBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.The Quetzales dance in CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.\n\nFor millennia, Totonacapan has occupied a distinctive position as a corridor of exchange between peoples and civilisations, first among Olmecs, Maya and Mexica and later along the routes of the first wave of globalisation between Asia, the Americas and Europe. Products, innovations and cultural contributions that profoundly affected the world circulated from here.\n\nAt the same time it offered a refuge for cultural continuity. Peoples with millennia of history found in its mountainous, forested and fragmented geography the conditions to preserve languages, rituals, knowledge and ways of life over the centuries.",
+        "sourceTextSha256": "c6c7c07112d83e2764b385cbbc003112e44a9846268cf6b9085c567812bc2fa9",
+        "sourceRevision": "2026-11-13T21:56:39",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 265,
+        "documentId": "import-doc:web-source:3ab1df00def37fb2d8dc3e",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:2f57452e03c3d3d4b9bbd6fd",
+        "affinity": 1
+      },
+      {
+        "id": "web-source:413b828b9721ccecb43f2d",
+        "title": "Between sea and mountains",
+        "original": "https://totonacapan.com/en-totonacapan/between-sea-and-mountains/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-413b828b9721ccecb43f2d-ced9f3fef2.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "The lines on this map are state boundaries. The points bring together present-day towns and historical sites; Totonacapan’s cultural boundaries have changed over time.Enlarge the map ↗\n\nCuetzalan, Huehuetla, Zozocolco and Coyutla: communities, languages, weaving and mountain landscapes.\n\nEspinal, Papantla and Misantla: crops, markets and connections between communities.",
+        "reading": "The lines on this map are state boundaries. The points bring together present-day towns and historical sites; Totonacapan’s cultural boundaries have changed over time.Enlarge the map ↗\n\nCuetzalan, Huehuetla, Zozocolco and Coyutla: communities, languages, weaving and mountain landscapes.\n\nEspinal, Papantla and Misantla: crops, markets and connections between communities.",
+        "sourceTextSha256": "1582a72c0c6e90b224481e445b4af14b213184df0d84f7236aef4de62eda311d",
+        "sourceRevision": "2026-11-04T23:00:27",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 170,
+        "documentId": "import-doc:web-source:413b828b9721ccecb43f2d",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:200387951ea5ca21ae3f6c73",
+        "affinity": 1
+      },
+      {
+        "id": "web-source:6ab7fb9520686a68d37c5d",
+        "title": "Entre mar y montaña",
+        "original": "https://totonacapan.com/totonacapan/entre-mar-y-montana/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-6ab7fb9520686a68d37c5d-a18d62de17.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Las líneas del mapa son límites estatales. Los puntos reúnen localidades actuales y sitios históricos; el Totonacapan tiene delimitaciones culturales que han cambiado con el tiempo.Ampliar el mapa ↗\n\nCuetzalan, Huehuetla, Zozocolco y Coyutla: comunidades, lenguas, tejidos y paisajes de montaña.\n\nEspinal, Papantla y Misantla: cultivos, mercados y conexiones entre comunidades.",
+        "reading": "Las líneas del mapa son límites estatales. Los puntos reúnen localidades actuales y sitios históricos; el Totonacapan tiene delimitaciones culturales que han cambiado con el tiempo.Ampliar el mapa ↗\n\nCuetzalan, Huehuetla, Zozocolco y Coyutla: comunidades, lenguas, tejidos y paisajes de montaña.\n\nEspinal, Papantla y Misantla: cultivos, mercados y conexiones entre comunidades.",
+        "sourceTextSha256": "48811f5d8b217f93806f22b15fe3a8d3344341c460bd668dde5e6a1deb4f4946",
+        "sourceRevision": "2026-11-13T10:58:59",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 177,
+        "documentId": "import-doc:web-source:6ab7fb9520686a68d37c5d",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:1425d012ec660c496b1de1d9",
+        "affinity": 1
+      },
+      {
+        "id": "web-source:c19d98e32c1523d4d9ff07",
+        "title": "Entre mer et montagne",
+        "original": "https://totonacapan.com/fr-totonacapan/entre-mer-et-montagne/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-c19d98e32c1523d4d9ff07-d49991a6a9.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Les lignes de la carte sont des limites d’États. Les points réunissent des localités actuelles et des sites historiques ; les délimitations culturelles du Totonacapan ont changé au fil du temps.Agrandir la carte ↗\n\nCuetzalan, Huehuetla, Zozocolco et Coyutla : communautés, langues, tissages et paysages montagnards.\n\nEspinal, Papantla et Misantla : cultures, marchés et relations entre communautés.",
+        "reading": "Les lignes de la carte sont des limites d’États. Les points réunissent des localités actuelles et des sites historiques ; les délimitations culturelles du Totonacapan ont changé au fil du temps.Agrandir la carte ↗\n\nCuetzalan, Huehuetla, Zozocolco et Coyutla : communautés, langues, tissages et paysages montagnards.\n\nEspinal, Papantla et Misantla : cultures, marchés et relations entre communautés.",
+        "sourceTextSha256": "79a5cc1573cf877c5bc886fa6ee0f744e7cb78500a21c3e0d3992d9b93f6069a",
+        "sourceRevision": "2026-11-04T23:00:29",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 187,
+        "documentId": "import-doc:web-source:c19d98e32c1523d4d9ff07",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:3b5f84d99f585d99e1dd2afc",
+        "affinity": 1
+      }
+    ],
+    "edges": [
+      {
+        "id": "contiene:import-doc:web-source:2aad4daa48ca19b23bc81d-entrada:web-source:2aad4daa48ca19b23bc81d",
+        "from": "import-doc:web-source:2aad4daa48ca19b23bc81d-entrada",
+        "to": "web-source:2aad4daa48ca19b23bc81d",
+        "kind": "document card",
+        "reading": "This piece opens the reading from its source document.",
+        "route": true
+      },
+      {
+        "id": "source-link:d80d867883aefb534785e52c",
+        "from": "web-source:2aad4daa48ca19b23bc81d",
+        "to": "web-source:322f11ad7a08e562242bc4",
+        "kind": "Reading linked by the source",
+        "reading": "Refuge de cultures",
+        "evidence": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "route": true
+      },
+      {
+        "id": "source-link:2f57452e03c3d3d4b9bbd6fd",
+        "from": "web-source:2aad4daa48ca19b23bc81d",
+        "to": "web-source:3ab1df00def37fb2d8dc3e",
+        "kind": "Reading linked by the source",
+        "reading": "A refuge for cultures",
+        "evidence": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "route": true
+      },
+      {
+        "id": "source-link:200387951ea5ca21ae3f6c73",
+        "from": "web-source:2aad4daa48ca19b23bc81d",
+        "to": "web-source:413b828b9721ccecb43f2d",
+        "kind": "Reading linked by the source",
+        "reading": "Between sea and mountains",
+        "evidence": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "route": true
+      },
+      {
+        "id": "source-link:1425d012ec660c496b1de1d9",
+        "from": "web-source:2aad4daa48ca19b23bc81d",
+        "to": "web-source:6ab7fb9520686a68d37c5d",
+        "kind": "Reading linked by the source",
+        "reading": "Entre mar y montaña",
+        "evidence": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "route": true
+      },
+      {
+        "id": "source-link:3b5f84d99f585d99e1dd2afc",
+        "from": "web-source:2aad4daa48ca19b23bc81d",
+        "to": "web-source:c19d98e32c1523d4d9ff07",
+        "kind": "Reading linked by the source",
+        "reading": "Entre mer et montagne",
+        "evidence": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "route": true
+      }
+    ],
+    "selection": [
+      {
+        "id": "web-source:2aad4daa48ca19b23bc81d",
+        "title": "La estética del Totonacapan: color, oficio y dignidad serena",
+        "original": "https://totonacapan.com/totonacapan/estetica-del-totonacapan/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-2aad4daa48ca19b23bc81d-106235b135.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Entre la costa del Golfo y las sierras, el Totonacapan reúne paisajes y prácticas de pueblos tutunakú, nahuas, otomíes, tepehuas y otras comunidades de su entorno. Hablar de su estética es atender a esa diversidad: la luz de los ríos, los materiales del taller, los textiles y las formas de habitar y celebrar.\n\nNuestra mirada editorial busca mostrar el color junto con el trabajo que lo hace posible. La belleza se reconoce en una combinación de materiales, una manera de preparar la ceremonia o la atención de quien realiza una tarea. Nos interesa conservar esas relaciones para que la imagen permita conocer algo del lugar y de las personas.Río Tecolutla y vegetación ribereña. Archivo histórico Ecoaldea / Instituto Internacional de Cultura del Totonacapan, 2012.\n\nEl recorrido desde el litoral hacia las tierras bajas y las sierras cambia la luz, la vegetación y las formas de ocupar el espacio. El agua refleja los colores de la ribera; un sendero, una casa o un cultivo permiten reconocer maneras de relacionarse con el terreno. Esas escenas ayudan a leer el paisaje como un lugar habitado.",
+        "reading": "Entre la costa del Golfo y las sierras, el Totonacapan reúne paisajes y prácticas de pueblos tutunakú, nahuas, otomíes, tepehuas y otras comunidades de su entorno. Hablar de su estética es atender a esa diversidad: la luz de los ríos, los materiales del taller, los textiles y las formas de habitar y celebrar.\n\nNuestra mirada editorial busca mostrar el color junto con el trabajo que lo hace posible. La belleza se reconoce en una combinación de materiales, una manera de preparar la ceremonia o la atención de quien realiza una tarea. Nos interesa conservar esas relaciones para que la imagen permita conocer algo del lugar y de las personas.Río Tecolutla y vegetación ribereña. Archivo histórico Ecoaldea / Instituto Internacional de Cultura del Totonacapan, 2012.\n\nEl recorrido desde el litoral hacia las tierras bajas y las sierras cambia la luz, la vegetación y las formas de ocupar el espacio. El agua refleja los colores de la ribera; un sendero, una casa o un cultivo permiten reconocer maneras de relacionarse con el terreno. Esas escenas ayudan a leer el paisaje como un lugar habitado.",
+        "sourceTextSha256": "812684ad666b3d812f479502bda5c3e102fdb4336fe0338654accdb6bd664a32",
+        "sourceRevision": "2026-12-05T20:45:58",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 337,
+        "documentId": "import-doc:web-source:2aad4daa48ca19b23bc81d",
+        "distance": 1,
+        "parent": "import-doc:web-source:2aad4daa48ca19b23bc81d-entrada",
+        "routeEdge": null,
+        "affinity": 1
+      },
+      {
+        "id": "web-source:322f11ad7a08e562242bc4",
+        "title": "Refuge de cultures",
+        "original": "https://totonacapan.com/fr-totonacapan/refuge-de-cultures/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-322f11ad7a08e562242bc4-658209a36e.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Femmes totonaquesBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.Danse des Quetzales à CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.\n\nDepuis des millénaires, le Totonacapan occupe une place singulière comme couloir d’échanges entre peuples et civilisations, d’abord entre Olmèques, Mayas et Mexicas, puis sur les routes de la première mondialisation entre l’Asie, les Amériques et l’Europe. Des produits, des innovations et des apports culturels qui ont profondément marqué le monde y ont circulé.\n\nDans le même temps, il a été un refuge pour la continuité culturelle de peuples millénaires. Dans sa géographie montagneuse, boisée et morcelée, ils ont trouvé les conditions nécessaires à la préservation de leurs langues, de leurs rites, de leurs savoirs et de leurs modes de vie au fil des siècles.",
+        "reading": "Femmes totonaquesBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.Danse des Quetzales à CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.\n\nDepuis des millénaires, le Totonacapan occupe une place singulière comme couloir d’échanges entre peuples et civilisations, d’abord entre Olmèques, Mayas et Mexicas, puis sur les routes de la première mondialisation entre l’Asie, les Amériques et l’Europe. Des produits, des innovations et des apports culturels qui ont profondément marqué le monde y ont circulé.\n\nDans le même temps, il a été un refuge pour la continuité culturelle de peuples millénaires. Dans sa géographie montagneuse, boisée et morcelée, ils ont trouvé les conditions nécessaires à la préservation de leurs langues, de leurs rites, de leurs savoirs et de leurs modes de vie au fil des siècles.",
+        "sourceTextSha256": "492f3cd7a76d9fe9214dba84e4a3dcb1fadd6bb09a15ccf21e4961402c2378cc",
+        "sourceRevision": "2026-11-13T21:56:42",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 310,
+        "documentId": "import-doc:web-source:322f11ad7a08e562242bc4",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:d80d867883aefb534785e52c",
+        "affinity": 1
+      },
+      {
+        "id": "web-source:3ab1df00def37fb2d8dc3e",
+        "title": "A refuge for cultures",
+        "original": "https://totonacapan.com/en-totonacapan/a-refuge-for-cultures/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-3ab1df00def37fb2d8dc3e-2b19248e2c.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Totonac womenBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.The Quetzales dance in CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.\n\nFor millennia, Totonacapan has occupied a distinctive position as a corridor of exchange between peoples and civilisations, first among Olmecs, Maya and Mexica and later along the routes of the first wave of globalisation between Asia, the Americas and Europe. Products, innovations and cultural contributions that profoundly affected the world circulated from here.\n\nAt the same time it offered a refuge for cultural continuity. Peoples with millennia of history found in its mountainous, forested and fragmented geography the conditions to preserve languages, rituals, knowledge and ways of life over the centuries.",
+        "reading": "Totonac womenBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.The Quetzales dance in CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.\n\nFor millennia, Totonacapan has occupied a distinctive position as a corridor of exchange between peoples and civilisations, first among Olmecs, Maya and Mexica and later along the routes of the first wave of globalisation between Asia, the Americas and Europe. Products, innovations and cultural contributions that profoundly affected the world circulated from here.\n\nAt the same time it offered a refuge for cultural continuity. Peoples with millennia of history found in its mountainous, forested and fragmented geography the conditions to preserve languages, rituals, knowledge and ways of life over the centuries.",
+        "sourceTextSha256": "c6c7c07112d83e2764b385cbbc003112e44a9846268cf6b9085c567812bc2fa9",
+        "sourceRevision": "2026-11-13T21:56:39",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 265,
+        "documentId": "import-doc:web-source:3ab1df00def37fb2d8dc3e",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:2f57452e03c3d3d4b9bbd6fd",
+        "affinity": 1
+      },
+      {
+        "id": "web-source:413b828b9721ccecb43f2d",
+        "title": "Between sea and mountains",
+        "original": "https://totonacapan.com/en-totonacapan/between-sea-and-mountains/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-413b828b9721ccecb43f2d-ced9f3fef2.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "The lines on this map are state boundaries. The points bring together present-day towns and historical sites; Totonacapan’s cultural boundaries have changed over time.Enlarge the map ↗\n\nCuetzalan, Huehuetla, Zozocolco and Coyutla: communities, languages, weaving and mountain landscapes.\n\nEspinal, Papantla and Misantla: crops, markets and connections between communities.",
+        "reading": "The lines on this map are state boundaries. The points bring together present-day towns and historical sites; Totonacapan’s cultural boundaries have changed over time.Enlarge the map ↗\n\nCuetzalan, Huehuetla, Zozocolco and Coyutla: communities, languages, weaving and mountain landscapes.\n\nEspinal, Papantla and Misantla: crops, markets and connections between communities.",
+        "sourceTextSha256": "1582a72c0c6e90b224481e445b4af14b213184df0d84f7236aef4de62eda311d",
+        "sourceRevision": "2026-11-04T23:00:27",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 170,
+        "documentId": "import-doc:web-source:413b828b9721ccecb43f2d",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:200387951ea5ca21ae3f6c73",
+        "affinity": 1
+      },
+      {
+        "id": "web-source:6ab7fb9520686a68d37c5d",
+        "title": "Entre mar y montaña",
+        "original": "https://totonacapan.com/totonacapan/entre-mar-y-montana/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-6ab7fb9520686a68d37c5d-a18d62de17.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Las líneas del mapa son límites estatales. Los puntos reúnen localidades actuales y sitios históricos; el Totonacapan tiene delimitaciones culturales que han cambiado con el tiempo.Ampliar el mapa ↗\n\nCuetzalan, Huehuetla, Zozocolco y Coyutla: comunidades, lenguas, tejidos y paisajes de montaña.\n\nEspinal, Papantla y Misantla: cultivos, mercados y conexiones entre comunidades.",
+        "reading": "Las líneas del mapa son límites estatales. Los puntos reúnen localidades actuales y sitios históricos; el Totonacapan tiene delimitaciones culturales que han cambiado con el tiempo.Ampliar el mapa ↗\n\nCuetzalan, Huehuetla, Zozocolco y Coyutla: comunidades, lenguas, tejidos y paisajes de montaña.\n\nEspinal, Papantla y Misantla: cultivos, mercados y conexiones entre comunidades.",
+        "sourceTextSha256": "48811f5d8b217f93806f22b15fe3a8d3344341c460bd668dde5e6a1deb4f4946",
+        "sourceRevision": "2026-11-13T10:58:59",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 177,
+        "documentId": "import-doc:web-source:6ab7fb9520686a68d37c5d",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:1425d012ec660c496b1de1d9",
+        "affinity": 1
+      },
+      {
+        "id": "web-source:c19d98e32c1523d4d9ff07",
+        "title": "Entre mer et montagne",
+        "original": "https://totonacapan.com/fr-totonacapan/entre-mer-et-montagne/",
+        "url": "https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-c19d98e32c1523d4d9ff07-d49991a6a9.html",
+        "aliases": [],
+        "clusters": [
+          "totonacapan"
+        ],
+        "tags": [
+          "documentacion"
+        ],
+        "summary": "Les lignes de la carte sont des limites d’États. Les points réunissent des localités actuelles et des sites historiques ; les délimitations culturelles du Totonacapan ont changé au fil du temps.Agrandir la carte ↗\n\nCuetzalan, Huehuetla, Zozocolco et Coyutla : communautés, langues, tissages et paysages montagnards.\n\nEspinal, Papantla et Misantla : cultures, marchés et relations entre communautés.",
+        "reading": "Les lignes de la carte sont des limites d’États. Les points réunissent des localités actuelles et des sites historiques ; les délimitations culturelles du Totonacapan ont changé au fil du temps.Agrandir la carte ↗\n\nCuetzalan, Huehuetla, Zozocolco et Coyutla : communautés, langues, tissages et paysages montagnards.\n\nEspinal, Papantla et Misantla : cultures, marchés et relations entre communautés.",
+        "sourceTextSha256": "79a5cc1573cf877c5bc886fa6ee0f744e7cb78500a21c3e0d3992d9b93f6069a",
+        "sourceRevision": "2026-11-04T23:00:29",
+        "recordRole": "source-reading",
+        "readingScope": "Exact opening source passages; full source remains at its published URL.",
+        "type": "ficha",
+        "tagWeights": {
+          "documentacion": 1
+        },
+        "contextTokens": 187,
+        "documentId": "import-doc:web-source:c19d98e32c1523d4d9ff07",
+        "distance": 2,
+        "parent": "web-source:2aad4daa48ca19b23bc81d",
+        "routeEdge": "source-link:3b5f84d99f585d99e1dd2afc",
+        "affinity": 1
+      }
+    ],
+    "reading": "# Positioning — La estética del Totonacapan: color, oficio y dignidad serena\nSource document: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\n## La estética del Totonacapan: color, oficio y dignidad serena\nEntre la costa del Golfo y las sierras, el Totonacapan reúne paisajes y prácticas de pueblos tutunakú, nahuas, otomíes, tepehuas y otras comunidades de su entorno. Hablar de su estética es atender a esa diversidad: la luz de los ríos, los materiales del taller, los textiles y las formas de habitar y celebrar.\n\nNuestra mirada editorial busca mostrar el color junto con el trabajo que lo hace posible. La belleza se reconoce en una combinación de materiales, una manera de preparar la ceremonia o la atención de quien realiza una tarea. Nos interesa conservar esas relaciones para que la imagen permita conocer algo del lugar y de las personas.Río Tecolutla y vegetación ribereña. Archivo histórico Ecoaldea / Instituto Internacional de Cultura del Totonacapan, 2012.\n\nEl recorrido desde el litoral hacia las tierras bajas y las sierras cambia la luz, la vegetación y las formas de ocupar el espacio. El agua refleja los colores de la ribera; un sendero, una casa o un cultivo permiten reconocer maneras de relacionarse con el terreno. Esas escenas ayudan a leer el paisaje como un lugar habitado.\nTags: Research and technical documentation 100.00%\nCard: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-2aad4daa48ca19b23bc81d-106235b135.html\nSource document: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\nLa estética del Totonacapan: color, oficio y dignidad serena → Refuge de cultures · Reading linked by the source. Refuge de cultures\nRelationship source: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\n## Refuge de cultures\nFemmes totonaquesBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.Danse des Quetzales à CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceVersion web à l’échelle ; cadrage éditorial.\n\nDepuis des millénaires, le Totonacapan occupe une place singulière comme couloir d’échanges entre peuples et civilisations, d’abord entre Olmèques, Mayas et Mexicas, puis sur les routes de la première mondialisation entre l’Asie, les Amériques et l’Europe. Des produits, des innovations et des apports culturels qui ont profondément marqué le monde y ont circulé.\n\nDans le même temps, il a été un refuge pour la continuité culturelle de peuples millénaires. Dans sa géographie montagneuse, boisée et morcelée, ils ont trouvé les conditions nécessaires à la préservation de leurs langues, de leurs rites, de leurs savoirs et de leurs modes de vie au fil des siècles.\nTags: Research and technical documentation 100.00%\nCard: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-322f11ad7a08e562242bc4-658209a36e.html\nSource document: https://totonacapan.com/fr-totonacapan/refuge-de-cultures/\n\nLa estética del Totonacapan: color, oficio y dignidad serena → A refuge for cultures · Reading linked by the source. A refuge for cultures\nRelationship source: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\n## A refuge for cultures\nTotonac womenBastian.studio1 · 2020 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.The Quetzales dance in CuetzalanLuce051 · 2012 · CC BY-SA 4.0 · SourceWeb edition: scaled image and framing.\n\nFor millennia, Totonacapan has occupied a distinctive position as a corridor of exchange between peoples and civilisations, first among Olmecs, Maya and Mexica and later along the routes of the first wave of globalisation between Asia, the Americas and Europe. Products, innovations and cultural contributions that profoundly affected the world circulated from here.\n\nAt the same time it offered a refuge for cultural continuity. Peoples with millennia of history found in its mountainous, forested and fragmented geography the conditions to preserve languages, rituals, knowledge and ways of life over the centuries.\nTags: Research and technical documentation 100.00%\nCard: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-3ab1df00def37fb2d8dc3e-2b19248e2c.html\nSource document: https://totonacapan.com/en-totonacapan/a-refuge-for-cultures/\n\nLa estética del Totonacapan: color, oficio y dignidad serena → Between sea and mountains · Reading linked by the source. Between sea and mountains\nRelationship source: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\n## Between sea and mountains\nThe lines on this map are state boundaries. The points bring together present-day towns and historical sites; Totonacapan’s cultural boundaries have changed over time.Enlarge the map ↗\n\nCuetzalan, Huehuetla, Zozocolco and Coyutla: communities, languages, weaving and mountain landscapes.\n\nEspinal, Papantla and Misantla: crops, markets and connections between communities.\nTags: Research and technical documentation 100.00%\nCard: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-413b828b9721ccecb43f2d-ced9f3fef2.html\nSource document: https://totonacapan.com/en-totonacapan/between-sea-and-mountains/\n\nLa estética del Totonacapan: color, oficio y dignidad serena → Entre mar y montaña · Reading linked by the source. Entre mar y montaña\nRelationship source: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\n## Entre mar y montaña\nLas líneas del mapa son límites estatales. Los puntos reúnen localidades actuales y sitios históricos; el Totonacapan tiene delimitaciones culturales que han cambiado con el tiempo.Ampliar el mapa ↗\n\nCuetzalan, Huehuetla, Zozocolco y Coyutla: comunidades, lenguas, tejidos y paisajes de montaña.\n\nEspinal, Papantla y Misantla: cultivos, mercados y conexiones entre comunidades.\nTags: Research and technical documentation 100.00%\nCard: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-6ab7fb9520686a68d37c5d-a18d62de17.html\nSource document: https://totonacapan.com/totonacapan/entre-mar-y-montana/\n\nLa estética del Totonacapan: color, oficio y dignidad serena → Entre mer et montagne · Reading linked by the source. Entre mer et montagne\nRelationship source: https://totonacapan.com/totonacapan/estetica-del-totonacapan/\n\n## Entre mer et montagne\nLes lignes de la carte sont des limites d’États. Les points réunissent des localités actuelles et des sites historiques ; les délimitations culturelles du Totonacapan ont changé au fil du temps.Agrandir la carte ↗\n\nCuetzalan, Huehuetla, Zozocolco et Coyutla : communautés, langues, tissages et paysages montagnards.\n\nEspinal, Papantla et Misantla : cultures, marchés et relations entre communautés.\nTags: Research and technical documentation 100.00%\nCard: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-source-c19d98e32c1523d4d9ff07-d49991a6a9.html\nSource document: https://totonacapan.com/fr-totonacapan/entre-mer-et-montagne/\n\n"
+  }
+}

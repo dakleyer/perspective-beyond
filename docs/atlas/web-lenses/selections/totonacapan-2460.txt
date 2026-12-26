@@ -1,0 +1,75 @@
+# Positioning — Visitor logistics begins after hosts define acceptable commitments
+Source document: https://totonacapan.com/totonacapan/investigaciones-del-totonacapan/xseil-xcaret-orquestacion-turistica-preservacion-memoria-viva/
+
+## Visitor logistics begins after hosts define acceptable commitments
+The Totonacapan reading of xSeil separates decisions about access, timing and cultural sharing from the logistics that fulfil agreed pickups and journeys. The Xcaret case supplies a documented transport problem; a community remains responsible for what it agrees to receive. A booking or routing system should make those decisions workable through changing conditions.
+Tags: Authority, permissions and delegation 33.34%; Commitments and available capability 33.33%; Mobility and infrastructure 33.33%
+Card: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-concept-host-before-routing-7ec40e133d.html
+Source document: https://totonacapan.com/totonacapan/investigaciones-del-totonacapan/xseil-xcaret-orquestacion-turistica-preservacion-memoria-viva/
+
+Visitor logistics begins after hosts define acceptable commitments → JubAp.Net © xSeil Whitepaper · Reading linked by the source. https://jubap.net/jubap-net-xseil-whitepaper/
+Relationship source: https://totonacapan.com/totonacapan/investigaciones-del-totonacapan/xseil-xcaret-orquestacion-turistica-preservacion-memoria-viva/
+
+## JubAp.Net © xSeil Whitepaper
+A large-scale passenger-transport orchestration platform built for fully committed demand under hard operational constraints — planning, execution and real-time control across the full transport lifecycle.
+
+Use the provenance dossier to identify dates, artifact versions and the scope of the original technical record. State which passages describe an implemented mechanism and which are later explanations or proposed extensions. The same source can support several readings without establishing every reading as a historical feature.
+
+Experiencias Xcaret is the largest integrated tourism operator in Latin America, based in the Riviera Maya. It runs seven theme parks and welcomes around 4 million visitors per year, or roughly 12,000 per day, while directly employing more than 17,000 people and supporting over 65,000 families indirectly across its wider ecosystem of roughly 500 hotels, transport providers, resellers, and on-site service operations
+
+Around 2016–2017, the organization was undergoing a major technology renewal program covering core systems modernization, cloud migration, and hyperscaler-aligned architecture. Logistics was identified as a critical bottleneck. Multiple top-tier international providers were engaged — including specialists in large-scale transportation and major global theme park operations. The conclusion was consistent: the problem did not fit existing operational models. No out-of-the-box solution was available.
+
+The underlying structure pointed to a complex variant of the Vehicle Routing Problem (VRP), with additional constraints and real-time dynamic behaviors that made it significantly harder than standard formulations — an NP-complex problem under live operational conditions.
+Tags: Economics, costs and liquidity 14.29%; Mobility and infrastructure 85.71%
+Card: https://dakleyer.github.io/perspective-beyond/sources/jubap-net-xseil-whitepaper-n1247/
+Source document: https://jubap.net/jubap-net-xseil-whitepaper/
+
+A transport objective is evaluated inside commitments to particular people → Visitor logistics begins after hosts define acceptable commitments · situated-mechanism-comparison. The host decides the conditions under which visits are acceptable. The transport case then compares plans within the agreed constraints, including which groups must stay together.
+Relationship source: https://talentforeurope.com/es/innovaciones/xseil-planificacion-escenarios/
+
+## A transport objective is evaluated inside commitments to particular people
+The case separates the responsible operator’s priorities from fixed constraints: committed pickup times, indivisible family groups and vehicle capacity. Comparing two plans requires identifying who waits or bears a diversion. A favourable average therefore does not determine whether an assignment fulfils the service promised to each group.
+Tags: Commitments and available capability 33.34%; Decisions and responsibility 33.33%; Mobility and infrastructure 33.33%
+Card: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-concept-human-constraints-9058a34d6d.html
+Source document: https://talentforeurope.com/es/innovaciones/xseil-planificacion-escenarios/
+
+A transport objective is evaluated inside commitments to particular people → Repair the affected part while retaining already committed work · situated-mechanism-comparison. A repair is acceptable only if it preserves the relevant human commitments. The case therefore evaluates replanning within the constraints used to compare the original plans.
+Relationship source: https://talentforeurope.com/es/innovaciones/xseil-planificacion-escenarios/
+
+## Repair the affected part while retaining already committed work
+When a vehicle failed, the documented xSeil account connected replanning to the journeys already under way and the pickups still owed. The operator examined the affected part of the plan rather than treating every resource as freely available. The proposed transfer exercise counts disrupted commitments and communication work alongside distance.
+Tags: Authority, permissions and delegation 33.34%; Commitments and available capability 33.33%; Mobility and infrastructure 33.33%
+Card: https://dakleyer.github.io/perspective-beyond/atlas/web-corpus/cards/web-concept-committed-repair-slice-744f67dc91.html
+Source document: https://talentforeurope.com/es/innovaciones/xseil-planificacion-escenarios/
+
+Visitor logistics begins after hosts define acceptable commitments → xSeil VRP · Reading linked by the source. https://jubap.net/xseil-vrp/
+Relationship source: https://totonacapan.com/totonacapan/investigaciones-del-totonacapan/xseil-xcaret-orquestacion-turistica-preservacion-memoria-viva/
+
+## xSeil VRP
+xSeil was deployed in 2016-2017 to plan passenger transport for an integrated tourism operation in the Mexican Caribbean. A tourism sale made upstream became a transport commitment before the complete daily demand, fleet state, and network interactions were known. The resulting problem combined hard pickup promises, indivisible passenger groups, a heterogeneous owned-and-rented fleet, multiple trips per unit, direct and multi-leg service, typed transfer points, destination-capacity externalities, and a rigid planning deadline. This paper presents a single self-contained account of the operation, the vehicle-routing problem, and the deployed solution architecture.
+
+The implementation did not solve a conventional static VRP by repeatedly constructing routes from scratch. It converted idle computation into operational latency reserve: feasible stop sequences, compatibility relations, and scenario-specific candidate structures were built and persisted offline; online planning retrieved those structures, added state-dependent scarcity and isolation prices, committed one passenger-group coalition at a time, repriced the remaining candidates, and invoked rollback or bounded search widening only on evidence of insufficiency. The code further shows that passenger groups were atomic rather than split-delivery quantities, that transfers could occur at typed non-central points, and that human scenario weights controlled both objective level and penalty curvature.
+
+The paper makes four contributions. First, it classifies xSeil as an industrial rich-VRP with heterogeneous multi-trip routing, hard time commitments, atomic group demand, synchronized transfers, and destination resources. Second, it provides a code-auditable reconstruction while correcting earlier overstatements: the route builder is bounded level-wise enumeration rather than demonstrated dynamic programming; the allocator lacks a global optimality guarantee but does not necessarily produce a suboptimal solution; and route-library coverage is bounded by the configured topology and policies. Third, it proposes a modernization that preserves the offline-online doctrine while replacing exhaustive construction with modern candidate generation and bounded improvement. Fourth, because real demand days can be recovered, it specifies a paired historical replay comparing legacy-faithful, semantically repaired, modern, and hybrid solvers under the same time limits, scenarios, and raw KPI vectors. No superiority claim is made before that replay.
+
+Keywords: rich vehicle routing; multi-trip VRP; time windows; synchronized transfers; passenger transport; atomic demand; route pools; human-in-the-loop optimization; historical replay; xSeil.
+Tags: Use cases and applications 27.58%; Minimum control and sufficiency 13.79%; Decisions and responsibility 6.90%; Memory, community and territory 6.90%; Mobility and infrastructure 37.93%; Open world and indeterminacy 6.90%
+Card: https://dakleyer.github.io/perspective-beyond/sources/xseil-vrp-n1803/
+Source document: https://jubap.net/xseil-vrp/
+
+Car Evolution Mobility OS – Competition → xSeil VRP · editorial comparison. For a complementary reading, see [The industrial rich-VRP problem definition](https://jubap.net/xseil-vrp/).
+
+## Car Evolution Mobility OS – Competition
+
+Tags: Mobility and infrastructure 100.00%
+Card: https://dakleyer.github.io/perspective-beyond/sources/car-evolution-mobility-os-competition-e1956/
+Source document: https://jubap.eu/mobility/competition/
+
+Car Evolution Mobility OS → JubAp.Net © xSeil Whitepaper · editorial comparison. For a complementary reading, see [The xSeil operational lineage](https://jubap.net/jubap-net-xseil-whitepaper/).
+
+## Car Evolution Mobility OS
+Cities, authorities and operators already hold the data, the fleets, the routes and the channels. What is added is the layer that turns them into coordinated decisions, in real time.
+Tags: Agents and distributed coordination 16.67%; Mobility and infrastructure 83.33%
+Card: https://dakleyer.github.io/perspective-beyond/sources/car-evolution-mobility-os-e1953/
+Source document: https://jubap.eu/mobility/
+
