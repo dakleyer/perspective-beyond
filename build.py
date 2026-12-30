@@ -326,6 +326,8 @@ def build():
     reading_journeys()
     heatmap()
     map_index()
+    from atlas_nodes import render
+    render()
     urls = sorted(p.parent.relative_to(OUT).as_posix().strip(".") for p in OUT.rglob("index.html"))
     sitemap = "\n".join("<url><loc>" + BASE + escape(path + "/" if path else "") + "</loc></url>" for path in urls)
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sitemap + "\n</urlset>\n", encoding="utf-8")
@@ -333,3 +335,4 @@ def build():
 
 if __name__ == "__main__":
     build()
+
