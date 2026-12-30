@@ -73,7 +73,7 @@ def card(record, prefix, line):
 def page(path, title, description, body, graph=False, term=None, has_article_map=False):
     prefix = "../" * path.count("/")
     canonical = BASE + path
-    nav = "".join(f'<a href="{prefix}{p}">{label}</a>' for p, label in [("guide/", "Reading guide"), ("concepts/", "Concepts"), ("sources/", "Sources"), ("article-maps/", "Article maps"), ("heatmap/", "Heat map")])
+    nav = "".join(f'<a href="{prefix}{p}">{label}</a>' for p, label in [("atlas/", "Atlas"), ("guide/", "Reading guide"), ("concepts/", "Concepts"), ("sources/", "Sources"), ("article-maps/", "Article maps"), ("heatmap/", "Heat map")])
     schema = {"@context": "https://schema.org", "@type": "DefinedTerm" if term else ("WebSite" if not path else "WebPage"), "name": title, "url": canonical, "description": description}
     if term:
         schema["inDefinedTermSet"] = BASE + "concepts/"
@@ -328,6 +328,8 @@ def build():
     map_index()
     from atlas_nodes import render
     render()
+    from atlas_portal import render as render_portal
+    render_portal()
     urls = sorted(p.parent.relative_to(OUT).as_posix().strip(".") for p in OUT.rglob("index.html"))
     sitemap = "\n".join("<url><loc>" + BASE + escape(path + "/" if path else "") + "</loc></url>" for path in urls)
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sitemap + "\n</urlset>\n", encoding="utf-8")
