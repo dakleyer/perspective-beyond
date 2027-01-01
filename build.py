@@ -215,7 +215,7 @@ def heatmap():
 <ul class="chips">
 <li><a href="../data/concept-matrix.csv" download>Combined concepts · 179 × 179</a></li>
 <li><a href="../data/original-concept-matrix.csv" download>Original concepts · 125 × 125</a></li>
-<li><a href="../data/concept-source-matrix.csv" download>Concepts and sources · 179 × 278</a></li>
+<li><a href="../data/concept-source-matrix.csv" download>Concepts and sources · 179 × 279</a></li>
 </ul><p class="map-key">Concept cells count directed relationships. A 1 in the source matrix marks a citation.</p></section>'''
     page("heatmap/", "Relationship heat map", lead, body)
 
