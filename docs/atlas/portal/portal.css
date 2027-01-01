@@ -36,3 +36,20 @@
 .pb-card details{padding:10px 0;border-top:1px solid #ddd6c9}
 .pb-card summary{cursor:pointer;font-weight:600}
 @media(max-width:820px){.pb-stage{grid-template-columns:100%}.pb-plot{padding:10px}.pb-card{max-height:none}.pb-nav{gap:7px 14px}.pb-nav a:first-child{width:100%}.pb-controls{font-size:13px}.pb-page h1{font-size:1.55rem}.pb-stage .pb-bar{font-size:13px}}
+.pb-nav .pb-back{background:#102e36;color:#fff;text-decoration:none;border-radius:6px;padding:6px 12px}
+.pb-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;list-style:none;padding:0;margin:0 0 14px}
+.pb-steps li{display:flex;gap:10px;align-items:center;background:#efe9dc;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.35}
+.pb-steps b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#102e36;color:#f3c681}
+.pb-topics{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font:14px/1.35 system-ui,sans-serif}
+.pb-topics b{margin-right:4px}
+.pb-topics a,.pb-topics summary{display:inline-block;border:1px solid #cfc6b0;background:#fffdf7;color:#145262;border-radius:20px;padding:7px 13px;text-decoration:none;cursor:pointer}
+.pb-topics a:hover,.pb-topics summary:hover{border-color:#145262}
+.pb-topics a[aria-current]{background:#f3c681;border-color:#c99a52;color:#112e36;font-weight:650}
+.pb-topics details[open]{flex-basis:100%}
+.pb-topics details div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pb-card .pb-prev{display:block;max-width:100%;text-align:left;background:none;border:0;padding:0 0 10px;color:#145262;font:600 14px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.pb-card .pb-lang{background:#f6ecd8;border-radius:6px;padding:8px 10px;font-size:13px}
+.pb-card .pb-id{color:#6b7780;font-size:12px}
+@media(max-width:600px){.pb-steps{gap:4px;margin-bottom:10px}.pb-steps li{padding:5px 8px;font-size:14px}.pb-steps b{width:22px;height:22px;font-size:12px}
+.pb-topics{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.pb-topics b{display:none}.pb-topics a,.pb-topics summary{white-space:nowrap}
+.pb-topics details{order:-1}.pb-topics summary{background:#102e36;border-color:#102e36;color:#fff}.pb-topics:has(details[open]){flex-wrap:wrap;overflow:visible}.pb-topics:has(details[open]) a{white-space:normal}}

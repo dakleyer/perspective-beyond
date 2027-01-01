@@ -11,6 +11,8 @@
   const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const input=$('input'), list=$('.pb-list'), card=$('.pb-card');
   let page=0, focus=box.dataset.start, previous='', file;
+  const trail=[];
+  const plain=p=>/^relaci[oó]n (transversal|de ampliaci[oó]n)/i.test(p)?tr('se relaciona con','relates to'):p;
   const view=()=> {
     const [name,desc,limit,url,refs]=nodes[focus];
     const incident=edges.filter(([a,b])=>a===focus || b===focus);
@@ -53,20 +55,31 @@
     $('.pb-controls').innerHTML='<span>'+neighbours.length+' '+tr('vecinos','neighbours')+'</span>'+(pages>1?'<button type="button">'+tr('Más','More')+' '+(page+1)+'/'+pages+' →</button>':'')+'<a href="'+file+'" download="Atlas-'+focus+'-'+(page+1)+'.svg">↓ SVG</a>';
     const more=$('.pb-controls button');
     if(more)more.onclick=()=>{page=(page+1)%pages;view()};
-    const relation=e=>link(hash(e[0]),nodes[e[0]][0])+' → '+esc(e[2])+' → '+link(hash(e[1]),nodes[e[1]][0])+' · '+esc(e[3]);
+    const relation=e=>link(hash(e[0]),nodes[e[0]][0])+' → '+esc(plain(e[2]))+' → '+link(hash(e[1]),nodes[e[1]][0])+' <span class="pb-id">'+esc(e[3])+'</span>';
     const incoming=incident.find(([a,b])=>a===previous||b===previous);
     const cite='Perspective Beyond · '+name+' ('+focus+'). '+url;
-    card.innerHTML='<small>'+esc(title)+'</small><h2>'+esc(name)+'</h2>'+(incoming?'<p class="pb-focus">'+relation(incoming)+'</p>':'')+'<p>'+esc(desc)+'</p><p>'+esc(limit)+'</p><p>'+link(url,tr('Ficha completa','Full record'))+' · '+link(base+'mapa/?centro='+focus+'&red=ideas&radio=1',tr('Ampliar grafo','Expand graph'))+'</p><details><summary>'+tr('Citar y compartir','Cite and share')+'</summary><p>'+esc(cite)+'</p>'+link(hash(focus),tr('Enlace al mapa','Map link'))+'</details>'+
+    const english=es&&!focus.startsWith('dg-')?'<p class="pb-lang">Ficha en inglés. Tu asistente puede explicártela en español.</p>':'';
+    document.querySelectorAll('[data-topic]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.topic===focus));
+    const topicBar=document.querySelector('.pb-topics'),active=topicBar?.querySelector('[data-topic][aria-current]');
+    if(active && topicBar.scrollWidth>topicBar.clientWidth){
+      const a=active.getBoundingClientRect(),b=topicBar.getBoundingClientRect();
+      if(a.left<b.left)topicBar.scrollLeft-=b.left-a.left+8;
+      else if(a.right>b.right)topicBar.scrollLeft+=a.right-b.right+8;
+    }
+    card.innerHTML=(trail.length?'<button type="button" class="pb-prev">← '+esc(nodes[trail.at(-1)][0])+'</button>':'')+'<small>'+esc(title)+'</small><h2>'+esc(name)+'</h2>'+english+(incoming?'<p class="pb-focus">'+relation(incoming)+'</p>':'')+'<p>'+esc(desc)+'</p><p>'+esc(limit)+'</p><p>'+link(url,tr('Ficha completa','Full record'))+' · '+link(base+'mapa/?centro='+focus+'&red=ideas&radio=1',tr('Ampliar grafo','Expand graph'))+'</p><details><summary>'+tr('Citar y compartir','Cite and share')+'</summary><p>'+esc(cite)+'</p>'+link(hash(focus),tr('Enlace al mapa','Map link'))+'</details>'+
       '<details open><summary>'+tr('Fuentes','Sources')+' · '+refs.length+'</summary><ul>'+refs.map(id=>'<li>'+link(sources[id][1],sources[id][0])+'</li>').join('')+'</ul></details><details><summary>'+tr('Relaciones','Relationships')+' · '+incident.length+'</summary><ul>'+incident.map(e=>'<li>'+relation(e)+'</li>').join('')+'</ul></details>';
     if(!refs.length)card.querySelector('details[open]').remove();
     if(!incident.length){
       card.querySelector('details:last-child').remove();
       $('.pb-controls').textContent=tr('Explora las fuentes en el mapa ampliado','Explore sources in the expanded map');
     }
+    const back=card.querySelector('.pb-prev');
+    if(back)back.onclick=()=>{const k=trail.pop();history.replaceState(null,'','#node='+k);previous='';focus=k;page=0;view()};
     card.scrollTop=0;
   };
   function choose(key){
     if(!Object.hasOwn(nodes,key))return;
+    if(key!==focus)trail.push(focus);
     previous=focus===key?'':focus;focus=key;page=0;list.replaceChildren();input.value='';view();
   }
   function navigate(){
@@ -90,7 +103,7 @@
     }
   };
   input.onkeydown=e=>{if(e.key==='Escape')list.replaceChildren();if(e.key==='Enter')list.querySelector('button')?.click()};
-  $('[data-home]').onclick=()=>{location.hash=hash(box.dataset.start);choose(box.dataset.start)};
+  $('[data-home]').onclick=()=>{trail.length=0;history.replaceState(null,'',hash(box.dataset.start));focus=box.dataset.start;previous='';page=0;list.replaceChildren();input.value='';view()};
   window.addEventListener('hashchange',navigate);
   let small=box.clientWidth<630;
   window.addEventListener('resize',()=>{if(small!==(box.clientWidth<630)){small=!small;view()}});

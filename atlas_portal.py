@@ -53,14 +53,16 @@ def render():
     def node(k):return f'<a href="{h(nodes[k][3])}">{h(nodes[k][0])}</a>'
     def chrome(es,site=''):
         p=sitepath(site) if site else A
-        return ('<nav class="pb-nav" aria-label="Atlas">'+
+        back=('' if not site else f'<a class="pb-back" href="https://{site}/">← '+('Volver a ' if es else 'Back to ')+h(sites[site]['name'])+'</a>')
+        connect=p+'#connect' if site else A+'#pb-entry'
+        return ('<nav class="pb-nav" aria-label="Atlas">'+back+
         f'<a href="{A}">◈ Perspective Beyond</a><a href="{p}">'+('Proyecto Atlas' if es else 'Atlas project')+'</a>'+
         f'<a href="{p}concepts/">'+('Conceptos principales' if es else 'Main concepts')+'</a>'+
-        f'<a href="{A}concepts/">'+('Índice A–Z' if es else 'A–Z index')+'</a>'+
-        f'<a href="{A}#pb-entry">'+('Conecta tu asistente' if es else 'Connect your assistant')+'</a></nav>')
+        f'<a href="{A}concepts/">'+('Índice A–Z (en inglés)' if es else 'A–Z index')+'</a>'+
+        f'<a href="{connect}">'+('Conecta tu asistente' if es else 'Connect your assistant')+'</a></nav>')
     def graph(key,es):
         return f'''<div class="pb-stage" data-start="{key}" lang="{'es' if es else 'en'}" id="graph">
-        <div class="pb-plot"><div class="pb-bar"><label>{'Buscar' if es else 'Find'} <input type="search" autocomplete="off" placeholder="{'Concepto o ID' if es else 'Concept or ID'}"></label><button type="button" data-home>⌂ {'Inicio' if es else 'Reset'}</button></div><div class="pb-list"></div><div class="pb-net"><a href="{A}mapa/?centro={key}&amp;red=ideas">{'Abrir mapa' if es else 'Open map'}</a></div><div class="pb-controls"></div></div>
+        <div class="pb-plot"><div class="pb-bar"><label>{'Buscar' if es else 'Find'} <input type="search" autocomplete="off" placeholder="{'Concepto o ID' if es else 'Concept or ID'}"></label><button type="button" data-home>↺ {'Reiniciar' if es else 'Reset'}</button></div><div class="pb-list"></div><div class="pb-net"><a href="{A}mapa/?centro={key}&amp;red=ideas">{'Abrir mapa' if es else 'Open map'}</a></div><div class="pb-controls"></div></div>
         <article class="pb-card" aria-live="polite"><h2>{node(key)}</h2><p>{h(nodes[key][1])}</p></article></div>'''
     files=[]
     def write(path,title,body,es=False,site=''):
@@ -94,7 +96,18 @@ def render():
             how='Select a node to open its record. Arrows show the direction of each relationship. Follow a source to compare an idea with the case or text behind it. Download the diagram or cite the permanent record.'
             bot='Give your assistant this address and a question. Ask it to follow the links back to the original sources. You can read the same material without an account or setup.'
         lead=f'<p class="pb-q">{s["question"]}</p>'
-        body=lead+graph(s['key'],es)+f'<p>{how}</p><h2><a href="{p}concepts/">{title} →</a></h2><div class="pb-grid">'+''.join(f'<a href="#node={keys[0]}">{h(label)}</a>' for label,keys in s['routes'][:6])+'</div>'
+        def pick(keys):
+            return next((k for k in keys if k.startswith('dg-')),keys[0]) if es else keys[0]
+        chip=lambda label,keys:f'<a href="#node={pick(keys)}" data-topic="{pick(keys)}">{h(label)}</a>'
+        shown=s['routes'][:6]; rest=s['routes'][6:]
+        topics_bar=('<nav class="pb-topics" aria-label="'+('Temas' if es else 'Topics')+'"><b>'+('Empieza por un tema' if es else 'Start with a topic')+'</b>'
+            +''.join(chip(l,k) for l,k in shown)
+            +('<details><summary>'+(f'Ver los {len(s["routes"])} temas' if es else f'All {len(s["routes"])} topics')+'</summary><div>'+''.join(chip(l,k) for l,k in rest)+'</div></details>' if rest else '')
+            +'</nav>')
+        steps=('<ol class="pb-steps">'+''.join(f'<li><b>{i}</b><span>{t}</span></li>' for i,t in enumerate(
+            (['Elige un tema o busca una idea','Pulsa un nodo para leer su ficha','Abre una fuente y compruébalo'] if es else
+             ['Pick a topic or search an idea','Select a node to read its record','Open a source and check it']),1))+'</ol>')
+        body=lead+steps+topics_bar+graph(s['key'],es)+f'<p>{how}</p><h2><a href="{p}concepts/">{title} →</a></h2><div class="pb-grid">'+''.join(chip(label,keys) for label,keys in s['routes'][:6])+'</div>'
         body+=f'<section id="connect"><h2>{menus[d][2]["label"]}</h2><p>{bot}</p><img width="112" height="112" alt="Atlas QR" src="../../neighbours/entry.svg"><p><a href="https://integralmanagement.ch/atlas-reader/">integralmanagement.ch/atlas-reader/</a></p></section>'+scripts('../../')
         write(path,project+' · '+s['name'],body,es,d)
     (assets/'menus.json').write_text(dump(menus))
